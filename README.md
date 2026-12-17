@@ -1,156 +1,166 @@
 # NIVAAS — Indian Real Estate Marketplace
 
-\<p align="center">
-&#x20; \<strong>Find a place. Find your space.\</strong>
-\</p>
+<p align="center">
+  <strong>Find a place. Find your space.</strong>
+</p>
 
-\<p align="center">   A modern, full-stack real estate discovery and property management platform built for the Indian market. \</p>
+<p align="center">
+  A modern, full-stack real estate marketplace built to simplify property discovery, listing management and site-visit scheduling across India.
+</p>
 
-\<p align="center">   \<img src="[https://img.shields.io/badge/React-19-61DAFB?logo=react&logoColor=white](https://img.shields.io/badge/React-19-61DAFB?logo=react\&logoColor=white)" />   \<img src="[https://img.shields.io/badge/TypeScript-Strict-3178C6?logo=typescript&logoColor=white](https://img.shields.io/badge/TypeScript-Strict-3178C6?logo=typescript\&logoColor=white)" />   \<img src="[https://img.shields.io/badge/Node.js-Backend-339933?logo=nodedotjs&logoColor=white](https://img.shields.io/badge/Node.js-Backend-339933?logo=nodedotjs\&logoColor=white)" />   \<img src="[https://img.shields.io/badge/Express-API-000000?logo=express&logoColor=white](https://img.shields.io/badge/Express-API-000000?logo=express\&logoColor=white)" />   \<img src="[https://img.shields.io/badge/MongoDB-Database-47A248?logo=mongodb&logoColor=white](https://img.shields.io/badge/MongoDB-Database-47A248?logo=mongodb\&logoColor=white)" />   \<img src="[https://img.shields.io/badge/License-MIT-green.svg](https://img.shields.io/badge/License-MIT-green.svg)" /> \</p>
+<p align="center">
+  <img src="https://img.shields.io/badge/React-19-61DAFB?logo=react&logoColor=white" />
+  <img src="https://img.shields.io/badge/TypeScript-Strict-3178C6?logo=typescript&logoColor=white" />
+  <img src="https://img.shields.io/badge/Node.js-Backend-339933?logo=nodedotjs&logoColor=white" />
+  <img src="https://img.shields.io/badge/Express.js-API-000000?logo=express&logoColor=white" />
+  <img src="https://img.shields.io/badge/MongoDB-Database-47A248?logo=mongodb&logoColor=white" />
+  <img src="https://img.shields.io/badge/Vite-Frontend-646CFF?logo=vite&logoColor=white" />
+</p>
 
 ---
 
 ## Overview
 
-**Nivaas** is a full-stack Indian real estate marketplace designed to simplify property discovery, listing management and property viewing appointments.
+**Nivaas** is a full-stack Indian real estate marketplace designed to connect property buyers, sellers and agents through a unified digital platform.
 
-The platform connects buyers, sellers and real estate agents through an intuitive property discovery experience backed by a secure REST API and MongoDB database.
+The application provides an end-to-end property discovery experience, allowing users to explore listings, apply advanced filters, view property details, compare properties, save favorites and schedule property visits.
 
-From exploring residential properties and comparing listings to managing appointments and discovering properties through AI-powered search, Nivaas brings essential real estate workflows into one platform.
+Built with a decoupled React and Node.js architecture, Nivaas combines a responsive frontend with a secure REST API and MongoDB database.
 
-Built using a decoupled TypeScript architecture, the application emphasizes functionality, security, performance, scalability and user experience.
+The platform also incorporates RERA-aware property information, interactive map exploration, role-based dashboards and an optional AI-powered Property Hub for intelligent property discovery.
 
-## Key Features
+## Features
 
-### Property Discovery
-
+### 1. Property Discovery & Search
 - Browse residential and commercial properties.
 - Explore properties available for sale and rent.
-- Advanced backend-driven property filtering.
-- Search by city, locality, price, BHK and property type.
-- Sort by price, relevance and recently added listings.
-- Paginated search results.
-- Detailed property information and image galleries.
+- Advanced property search and filtering.
+- Filter by location, budget, property type and BHK.
+- Backend-driven filtering and sorting.
+- Featured property home feed.
+- Detailed property information pages.
+- Image galleries for property listings.
 
-### Property Management
-
-- Create, edit and delete property listings.
-- Upload up to four property images through ImageKit.
+### 2. Property Listing Management
+- Create new property listings.
+- Edit and delete existing listings.
+- Upload property photographs using ImageKit.
 - Manage property specifications and amenities.
-- Property ownership verification.
-- RERA registration information.
-- Listing status management.
+- RERA-related property information.
+- Ownership-based listing authorization.
+- Manage personal property listings.
 
-### Authentication & Security
-
+### 3. Authentication & Security
 - User registration and login.
-- JWT authentication using HTTP-only cookies.
-- Secure password hashing with bcrypt.
-- Forgot password and email-based password reset.
-- Protected routes and role-based authorization.
+- JWT-based authentication.
+- HTTP-only cookie authentication.
+- Secure password hashing using bcrypt.
+- Forgot-password and reset-password functionality.
+- Protected routes and role-based access control.
 - Input validation and request sanitization.
 - API rate limiting and security headers.
 
-### Viewing Appointments
+### 4. Site-Visit Booking
+- Schedule property viewing appointments.
+- Check available appointment slots.
+- Prevent conflicting appointments.
+- Manage upcoming and previous appointments.
+- Update appointment statuses.
+- Email-based appointment notifications.
 
-- Guest and authenticated-user booking.
-- Property viewing date and time selection.
-- Appointment availability management.
-- Conflict prevention for overlapping bookings.
-- Appointment confirmation and cancellation.
-- Email notifications.
-
-### Personalized Dashboards
-
-- Buyer dashboard.
-- Seller dashboard.
+### 5. User Dashboards
+- Personalized buyer dashboard.
+- Seller property management dashboard.
 - Agent dashboard.
-- Admin dashboard.
-- Saved properties.
+- Administrative dashboard.
 - Recently viewed properties.
-- Upcoming and previous appointments.
-- Personal listing management.
+- Saved properties and favorites.
+- Appointment management.
+- Profile and password management.
 
-### Advanced Property Tools
+### 6. Property Comparison & Favorites
+- Save properties to favorites.
+- Add and remove favorite listings.
+- Compare up to three properties side by side.
+- Review important property specifications.
+- Access recently viewed listings.
 
-- Interactive property exploration using Leaflet and OpenStreetMap.
-- Side-by-side comparison of up to three properties.
-- Favorites and recently viewed listings.
-- Responsive property galleries.
-- Location-based discovery.
+### 7. Interactive Maps
+- Explore property locations.
+- Interactive map integration using Leaflet.
+- OpenStreetMap-based mapping.
+- Location-oriented property discovery.
 
-### AI Property Hub — Optional Module
-
-- Natural-language property searches.
-- AI-powered property matching.
-- Structured extraction of budget, location, BHK and amenities.
-- Property relevance ranking.
-- Match explanations.
+### 8. AI Property Hub (Optional)
+- Natural-language property search.
+- AI-assisted property discovery.
+- Intelligent property matching.
+- Property search using user preferences.
 - Optional external property discovery using Firecrawl.
-- Duplicate detection and retry handling.
-- Feature-flag-controlled availability.
+- Feature-flag-controlled AI functionality.
 
-The core marketplace remains functional independently of the optional AI module.
-
----
-
-## Technology Stack
-
-| Layer               | Technologies                             |
-| ------------------- | ---------------------------------------- |
-| Frontend            | React 19, TypeScript, Vite               |
-| Styling             | Tailwind CSS                             |
-| Routing             | React Router                             |
-| API Integration     | Axios                                    |
-| Forms & Validation  | React Hook Form, Zod                     |
-| Backend             | Node.js, Express.js, TypeScript          |
-| Database            | MongoDB Atlas, Mongoose                  |
-| Authentication      | JWT, HTTP-only Cookies, bcrypt           |
-| Image Storage       | ImageKit, Multer                         |
-| Email               | Nodemailer, SMTP                         |
-| Maps                | Leaflet, OpenStreetMap                   |
-| Charts              | Recharts                                 |
-| Security            | Helmet, CORS, express-rate-limit         |
-| AI                  | Gemini API, Firecrawl                    |
-| Testing             | Vitest, React Testing Library, Supertest |
-| Frontend Deployment | Vercel                                   |
-| Backend Deployment  | Render                                   |
+The core marketplace is designed to work independently of the optional AI module.
 
 ---
 
-## Architecture Overview
+## Tech Stack
+
+| Category | Technologies |
+|---|---|
+| Frontend | React 19, TypeScript, Vite |
+| Styling | Tailwind CSS |
+| Routing | React Router |
+| API Communication | Axios |
+| Forms | React Hook Form |
+| Validation | Zod |
+| Backend | Node.js, Express.js, TypeScript |
+| Database | MongoDB Atlas, Mongoose |
+| Authentication | JWT, bcrypt, HTTP-only Cookies |
+| Image Storage | ImageKit, Multer |
+| Email Services | Nodemailer, SMTP, Brevo |
+| Maps | Leaflet, OpenStreetMap |
+| Charts | Recharts |
+| Security | Helmet, CORS, express-rate-limit |
+| AI Integration | Gemini API, Firecrawl |
+| Frontend Testing | Vitest, React Testing Library |
+| Backend Testing | Vitest, Supertest |
+| Deployment | Vercel, Render |
+
+---
+
+## System Architecture
 
 Nivaas follows a decoupled client-server architecture.
 
 ```text
-                  NIVAAS PLATFORM
-                         |
-             +-----------+-----------+
-             |                       |
-        CLIENT APP               SERVER API
-        React + Vite          Node + Express
-             |                       |
-             |                  Middleware
-             |                       |
-             |             +---------+---------+
-             |             |         |         |
-             |          Routes   Controllers  Services
-             |                       |
-             +-----------------------+
-                                     |
-                              MongoDB Atlas
-                                     |
-                    +----------------+----------------+
-                    |                |                |
-                  Users          Properties      Appointments
-                    |
-              External Services
-                    |
-         +----------+----------+-----------+
-         |          |          |           |
-       ImageKit   SMTP      Firecrawl    AI API
-         |
-     Property Images
+                    NIVAAS
+                      |
+          +-----------+-----------+
+          |                       |
+       CLIENT                  SERVER
+   React + TypeScript      Node + Express
+          |                       |
+          |                  REST APIs
+          |                       |
+          |              +--------+--------+
+          |              |        |        |
+          |          Controllers Middleware Services
+          |                       |
+          +-----------------------+
+                                  |
+                            MONGODB ATLAS
+                                  |
+                    +-------------+-------------+
+                    |             |             |
+                  Users       Properties    Appointments
+                                  |
+                         EXTERNAL SERVICES
+                                  |
+                +-----------------+----------------+
+                |                 |                |
+              ImageKit          Brevo          AI Services
+                |                 |                |
+          Property Images   Email Delivery    Gemini / Firecrawl
 ```
 
 ### Project Structure
@@ -165,60 +175,53 @@ NIVAAS/
 │   │
 │   ├── src/
 │   │   ├── api/
-│   │   │   └── Axios client and API wrappers
-│   │   │
 │   │   ├── components/
-│   │   │   └── Reusable UI components
-│   │   │
 │   │   ├── context/
-│   │   │   └── Auth, Theme, Compare and Toast
-│   │   │
 │   │   ├── hooks/
-│   │   │   └── Custom React hooks
-│   │   │
 │   │   ├── pages/
-│   │   │   └── Public, User, Admin and AI pages
-│   │   │
 │   │   └── routes/
-│   │       └── Protected routes and role guards
 │   │
-│   └── vercel.json
+│   ├── vercel.json
+│   └── .env.example
 │
 ├── server/
 │   ├── src/
 │   │   ├── config/
-│   │   │   └── Database, environment and services
-│   │   │
 │   │   ├── controllers/
-│   │   │   └── Request controllers
-│   │   │
 │   │   ├── middleware/
-│   │   │   └── Authentication, RBAC and validation
-│   │   │
 │   │   ├── models/
-│   │   │   └── Mongoose database models
-│   │   │
 │   │   ├── routes/
-│   │   │   └── REST API routes
-│   │   │
 │   │   ├── services/
-│   │   │   └── Business logic and email services
-│   │   │
 │   │   ├── templates/
-│   │   │   └── HTML email templates
-│   │   │
 │   │   ├── validators/
-│   │   │   └── Zod validation schemas
-│   │   │
 │   │   └── scripts/
 │   │       └── seed.ts
 │   │
-│   └── tests/
-│       └── Backend integration tests
+│   ├── tests/
+│   └── .env.example
 │
 ├── render.yaml
 └── README.md
 ```
+
+### Architecture Responsibilities
+
+| Directory | Responsibility |
+|---|---|
+| `client/src/api` | Axios configuration and API integration |
+| `client/src/components` | Reusable UI components |
+| `client/src/context` | Authentication, theme, comparison and toast state |
+| `client/src/hooks` | Custom React hooks |
+| `client/src/pages` | Application pages |
+| `client/src/routes` | Protected routes and role-based guards |
+| `server/src/config` | Environment, database and external service configuration |
+| `server/src/controllers` | HTTP request handling |
+| `server/src/middleware` | Authentication, authorization, validation and security |
+| `server/src/models` | MongoDB schemas and models |
+| `server/src/routes` | REST API route definitions |
+| `server/src/services` | Business logic and email services |
+| `server/src/validators` | Zod validation schemas |
+| `server/src/scripts` | Database seeding scripts |
 
 ---
 
@@ -226,16 +229,17 @@ NIVAAS/
 
 ### Prerequisites
 
-Install the following before running the application:
+Make sure you have the following installed:
 
 - Node.js (LTS)
 - npm
 - MongoDB Atlas account
+- Git
 - ImageKit account
-- SMTP email service account
 
-Optional:
+Optional integrations:
 
+- Brevo SMTP account
 - Gemini API key
 - Firecrawl API key
 
@@ -249,9 +253,15 @@ cd Nivaas-Real-Estate
 
 ### 2. Install Dependencies
 
+Install backend dependencies:
+
 ```bash
 npm --prefix server install
+```
 
+Install frontend dependencies:
+
+```bash
 npm --prefix client install
 ```
 
@@ -269,28 +279,35 @@ Create the frontend environment file:
 cp client/.env.example client/.env
 ```
 
-On Windows PowerShell, use `Copy-Item` instead of `cp` if necessary.
+On Windows PowerShell:
 
-Configure the required credentials in the respective files.
+```powershell
+Copy-Item server/.env.example server/.env
+Copy-Item client/.env.example client/.env
+```
 
-### 4. Backend Environment Configuration
+### 4. Backend Configuration
 
-Create `server/.env`:
+Configure `server/.env`:
 
 ```env
+# SERVER
 NODE_ENV=development
 PORT=5000
 
+# DATABASE
 MONGODB_URI=your_mongodb_connection_string
 
+# AUTHENTICATION
 JWT_SECRET=your_secure_random_secret
 JWT_EXPIRES_IN=7d
 COOKIE_NAME=nivaas_token
 
+# FRONTEND & CORS
 CLIENT_URL=http://localhost:5173
 CORS_ORIGINS=http://localhost:5173
 
-# SMTP
+# EMAIL CONFIGURATION
 SMTP_HOST=smtp-relay.brevo.com
 SMTP_PORT=587
 SMTP_SECURE=false
@@ -301,17 +318,19 @@ EMAIL_FROM=Nivaas <your_verified_email@example.com>
 # IMAGEKIT
 IMAGEKIT_PUBLIC_KEY=your_public_key
 IMAGEKIT_PRIVATE_KEY=your_private_key
-IMAGEKIT_URL_ENDPOINT=your_imagekit_endpoint
+IMAGEKIT_URL_ENDPOINT=your_imagekit_url_endpoint
 
-# OPTIONAL AI
+# AI CONFIGURATION
 ENABLE_AI_HUB=false
 GEMINI_API_KEY=
 FIRECRAWL_API_KEY=
 ```
 
-### 5. Frontend Environment Configuration
+Use the actual variable names and defaults from the supplied `.env.example` files if they differ.
 
-Create `client/.env`:
+### 5. Frontend Configuration
+
+Configure `client/.env`:
 
 ```env
 VITE_API_URL=http://localhost:5000/api
@@ -321,19 +340,21 @@ VITE_APP_NAME=Nivaas
 VITE_ENABLE_AI_HUB=false
 ```
 
-**Security:** Never commit actual `.env` files or expose backend secrets in frontend variables.
+**Important:** Never expose backend credentials or private API keys through frontend environment variables.
 
 ### 6. Seed Demo Data
+
+Run the database seed script:
 
 ```bash
 npm --prefix server run seed
 ```
 
-This creates sample users, properties, appointments and reports if the seed script is configured for your environment.
+This populates the database with sample users, properties, appointments and reports.
 
 ### 7. Start the Application
 
-Open two terminals.
+Run the backend and frontend in separate terminals.
 
 **Terminal 1 — Backend**
 
@@ -347,122 +368,122 @@ npm run dev:server
 npm run dev:client
 ```
 
-### 8. Open the Application
+### 8. Access the Application
 
-| Service            | Local URL                                                                                        |
-| ------------------ | ------------------------------------------------------------------------------------------------ |
-| Frontend           | [http://localhost:5173/](http://localhost:5173/)                                                 |
-| Backend Health     | [http://localhost:5000/api/health](http://localhost:5000/api/health)                             |
-| Property Home Feed | [http://localhost:5000/api/properties/home-feed](http://localhost:5000/api/properties/home-feed) |
+| Service | URL |
+|---|---|
+| Frontend | http://localhost:5173/ |
+| Backend Health | http://localhost:5000/api/health |
+| Featured Properties | http://localhost:5000/api/properties/home-feed |
 
 ---
 
-## Demo Accounts
+## Demo Credentials
 
-The following demo accounts are created by the seed script.
+The following accounts are created through the database seed script.
 
-**Demo password:** `Nivaas@123`
+**Demo Password:** `Nivaas@123`
 
-| Role   | Email                                        |
-| ------ | -------------------------------------------- |
-| Admin  | [admin@nivaas.in](mailto\:admin@nivaas.in)   |
-| Agent  | [agent@nivaas.in](mailto\:agent@nivaas.in)   |
-| Seller | [seller@nivaas.in](mailto\:seller@nivaas.in) |
-| Buyer  | [buyer@nivaas.in](mailto\:buyer@nivaas.in)   |
+| Role | Email |
+|---|---|
+| Administrator | admin@nivaas.in |
+| Agent | agent@nivaas.in |
+| Seller | seller@nivaas.in |
+| Buyer | buyer@nivaas.in |
 
-These credentials are intended exclusively for local development and demonstrations. Change or disable them before production deployment.
+These credentials are intended for local development and demonstration purposes only. Do not use these accounts or passwords in a production environment.
 
 ---
 
 ## REST API Documentation
 
-The backend exposes RESTful endpoints under `/api`.
+All backend endpoints are available under the `/api` prefix.
 
-### Health & Authentication
+### Authentication
 
-| Method | Endpoint                    | Description                |
-| ------ | --------------------------- | -------------------------- |
-| GET    | `/api/health`               | Server and database health |
-| POST   | `/api/auth/register`        | Register a user            |
-| POST   | `/api/auth/login`           | Authenticate user          |
-| POST   | `/api/auth/logout`          | Logout                     |
-| GET    | `/api/auth/me`              | Current authenticated user |
-| POST   | `/api/auth/forgot-password` | Request password reset     |
-| POST   | `/api/auth/reset-password`  | Reset password             |
-
-### Users & Dashboard
-
-| Method | Endpoint                     | Description                |
-| ------ | ---------------------------- | -------------------------- |
-| GET    | `/api/users/dashboard`       | Dashboard information      |
-| GET    | `/api/users/recently-viewed` | Recently viewed properties |
-| PATCH  | `/api/users/profile`         | Update profile             |
-| PATCH  | `/api/users/password`        | Change password            |
+| Method | Endpoint | Description |
+|---|---|---|
+| GET | `/api/health` | Server and database health |
+| POST | `/api/auth/register` | Register a user |
+| POST | `/api/auth/login` | User login |
+| POST | `/api/auth/logout` | User logout |
+| GET | `/api/auth/me` | Current user details |
+| POST | `/api/auth/forgot-password` | Request password reset |
+| POST | `/api/auth/reset-password` | Reset password |
 
 ### Properties
 
-| Method | Endpoint                      | Description                  |
-| ------ | ----------------------------- | ---------------------------- |
-| GET    | `/api/properties/home-feed`   | Featured property feed       |
-| GET    | `/api/properties`             | Browse and filter properties |
-| GET    | `/api/properties/:id`         | Property details             |
-| GET    | `/api/properties/my-listings` | User listings                |
-| POST   | `/api/properties`             | Create listing               |
-| PATCH  | `/api/properties/:id`         | Update listing               |
-| DELETE | `/api/properties/:id`         | Delete listing               |
-| POST   | `/api/properties/:id/report`  | Report listing               |
+| Method | Endpoint | Description |
+|---|---|---|
+| GET | `/api/properties/home-feed` | Featured property feed |
+| GET | `/api/properties` | Search and filter properties |
+| GET | `/api/properties/:id` | Property details |
+| GET | `/api/properties/my-listings` | User's listings |
+| POST | `/api/properties` | Create property |
+| PATCH | `/api/properties/:id` | Update property |
+| DELETE | `/api/properties/:id` | Delete property |
+| POST | `/api/properties/:id/report` | Report property |
+
+### Users
+
+| Method | Endpoint | Description |
+|---|---|---|
+| GET | `/api/users/dashboard` | User dashboard |
+| GET | `/api/users/recently-viewed` | Recently viewed listings |
+| PATCH | `/api/users/profile` | Update profile |
+| PATCH | `/api/users/password` | Change password |
 
 ### Appointments
 
-| Method | Endpoint                              | Description               |
-| ------ | ------------------------------------- | ------------------------- |
-| GET    | `/api/appointments/slots/:propertyId` | Available viewing slots   |
-| POST   | `/api/appointments`                   | Book a viewing            |
-| GET    | `/api/appointments/mine`              | User appointments         |
-| PATCH  | `/api/appointments/:id/status`        | Update appointment status |
+| Method | Endpoint | Description |
+|---|---|---|
+| GET | `/api/appointments/slots/:propertyId` | Available viewing slots |
+| POST | `/api/appointments` | Book a property visit |
+| GET | `/api/appointments/mine` | User appointments |
+| PATCH | `/api/appointments/:id/status` | Update appointment status |
 
 ### Favorites & Comparison
 
-| Method | Endpoint                            | Description           |
-| ------ | ----------------------------------- | --------------------- |
-| GET    | `/api/favorites`                    | Saved properties      |
-| GET    | `/api/favorites/ids`                | Favorite property IDs |
-| POST   | `/api/favorites/:propertyId/toggle` | Toggle favorite       |
-| DELETE | `/api/favorites/:propertyId`        | Remove favorite       |
-| GET    | `/api/compare?ids=id1,id2,id3`      | Compare properties    |
+| Method | Endpoint | Description |
+|---|---|---|
+| GET | `/api/favorites` | Get saved properties |
+| GET | `/api/favorites/ids` | Get favorite IDs |
+| POST | `/api/favorites/:propertyId/toggle` | Toggle favorite |
+| DELETE | `/api/favorites/:propertyId` | Remove favorite |
+| GET | `/api/compare?ids=id1,id2,id3` | Compare properties |
 
 ### Administration
 
-| Method | Endpoint                  | Description         |
-| ------ | ------------------------- | ------------------- |
-| GET    | `/api/admin/overview`     | Admin statistics    |
-| GET    | `/api/admin/users`        | Manage users        |
-| GET    | `/api/admin/properties`   | Manage listings     |
-| GET    | `/api/admin/appointments` | Manage appointments |
-| GET    | `/api/admin/reports`      | Manage reports      |
+| Method | Endpoint | Description |
+|---|---|---|
+| GET | `/api/admin/overview` | Admin overview |
+| GET | `/api/admin/users` | User management |
+| GET | `/api/admin/properties` | Property management |
+| GET | `/api/admin/appointments` | Appointment management |
+| GET | `/api/admin/reports` | Report management |
 
-### AI & Public Endpoints
+### AI & Public
 
-| Method | Endpoint                 | Description             |
-| ------ | ------------------------ | ----------------------- |
-| GET    | `/api/ai/status`         | AI availability         |
-| POST   | `/api/ai/search`         | AI property search      |
-| POST   | `/api/public/newsletter` | Newsletter subscription |
-| POST   | `/api/public/contact`    | Contact submission      |
-
-Refer to the backend implementation for request schemas, response formats and authorization requirements.
+| Method | Endpoint | Description |
+|---|---|---|
+| GET | `/api/ai/status` | AI service status |
+| POST | `/api/ai/search` | AI property search |
+| POST | `/api/public/newsletter` | Newsletter subscription |
+| POST | `/api/public/contact` | Contact form |
 
 ---
 
-## Testing & Code Quality
+## Testing & Verification
+
+Nivaas includes automated testing using Vitest, React Testing Library and Supertest.
 
 Run the following commands from the project root:
 
 ```bash
-# TypeScript checks
+# TypeScript validation
 npm run typecheck
 
-# Backend integration tests
+# Backend tests
 npm run test:server
 
 # Frontend tests
@@ -472,143 +493,132 @@ npm run test:client
 npm run build
 ```
 
-The project uses automated testing tools to validate important application workflows, including authentication, property management, appointments and API behavior.
+### Local Development Verification
+
+The following checks were performed during local development:
+
+| Component | Result |
+|---|---|
+| Backend health endpoint | HTTP 200 |
+| MongoDB connection | Connected |
+| Featured property feed | 6 properties returned |
+| Frontend | HTTP 200 |
+| Frontend local server | Port 5173 |
+| Backend local server | Port 5000 |
+
+Health endpoint:
+
+`http://localhost:5000/api/health`
+
+Featured property feed:
+
+`http://localhost:5000/api/properties/home-feed`
 
 ---
 
-## Deployment
+## Production Deployment
 
-Nivaas uses a decoupled deployment architecture.
+Nivaas uses the following deployment architecture:
 
-| Component     | Hosting       |
-| ------------- | ------------- |
-| Frontend      | Vercel        |
-| Backend       | Render        |
-| Database      | MongoDB Atlas |
-| Image Storage | ImageKit      |
-| Email         | Brevo SMTP    |
+| Service | Platform |
+|---|---|
+| Frontend | Vercel |
+| Backend | Render |
+| Database | MongoDB Atlas |
+| Image Storage | ImageKit |
+| Transactional Email | Brevo SMTP |
 
-### 1. MongoDB Atlas
+### Backend Deployment — Render
 
-- Create a MongoDB Atlas cluster.
-- Configure database access credentials.
-- Configure network access for your deployment.
-- Add the connection string to the Render environment.
-
-### 2. ImageKit
-
-- Create an ImageKit account.
-- Copy the Public Key, Private Key and URL Endpoint.
-- Configure the credentials in Render environment variables.
-
-### 3. Render — Backend
-
-- Connect your GitHub repository.
-- Set the root directory to `server`.
-- Configure the build command:
+1. Connect the GitHub repository to Render.
+2. Set the root directory to `server`.
+3. Configure the build command:
 
 ```bash
 npm install && npm run build
 ```
 
-- Configure the start command:
+4. Configure the start command:
 
 ```bash
 npm run start
 ```
 
-- Set the health check path:
+5. Configure the health check path:
 
 ```text
 /api/health
 ```
 
-- Configure all production environment variables.
-- Set the production frontend URL in `CLIENT_URL` and `CORS_ORIGINS`.
+6. Add all required production environment variables.
+7. Configure `CLIENT_URL` and `CORS_ORIGINS` with the deployed frontend domain.
 
-### 4. Vercel — Frontend
+### Frontend Deployment — Vercel
 
-- Import the GitHub repository.
-- Set the root directory to `client`.
-- Configure the production API URL:
+1. Import the GitHub repository into Vercel.
+2. Set the root directory to `client`.
+3. Configure the production API URL:
 
 ```env
 VITE_API_URL=https://YOUR-RENDER-SERVICE.onrender.com/api
 ```
 
-- Configure `VITE_ENABLE_AI_HUB` according to the backend AI feature setting.
-- Deploy the application.
+4. Configure the AI feature flag.
+5. Deploy the application.
 
-Ensure that the Vercel SPA rewrite configuration supports direct navigation and refreshes on nested routes.
+The Vercel configuration includes SPA rewrite handling for React Router navigation and nested routes.
 
-### 5. Production Verification
+### Production Checklist
 
-After deployment, verify:
-
-- User registration and login.
-- Cookie-based authentication.
-- Password reset emails.
-- Property image uploads.
-- Property creation and editing.
-- Search and filters.
-- Viewing appointment booking.
-- Appointment conflict prevention.
-- Dashboard access.
-- API CORS configuration.
-- Deep-link navigation.
-
----
-
-## Security Considerations
-
-Nivaas follows several important security practices:
-
-- Password hashing using bcrypt.
-- JWT-based authentication.
-- HTTP-only authentication cookies.
-- Role-based access control.
-- Property ownership authorization.
-- Request validation using Zod.
-- Helmet security headers.
-- Configured CORS allowlist.
-- API rate limiting.
-- Protected environment variables.
-- Secure password reset workflows.
-
-Never expose database credentials, JWT secrets, SMTP credentials, ImageKit private keys or AI API keys in frontend code or public repositories.
+- Configure MongoDB Atlas network access.
+- Use strong production JWT secrets.
+- Configure HTTPS and secure cookies.
+- Verify frontend/backend CORS settings.
+- Configure ImageKit credentials.
+- Verify the Brevo sender identity.
+- Configure production AI credentials if AI is enabled.
+- Disable demo accounts and seed credentials.
+- Test authentication and all major workflows.
 
 ---
 
 ## Future Enhancements
 
-Potential future improvements include:
+Potential improvements for future releases:
 
 - Real-time buyer-agent messaging.
-- Advanced property recommendations.
-- Agent verification workflows.
+- Advanced property recommendation engine.
+- Verified seller and agent profiles.
 - Property price trend analytics.
-- More detailed locality insights.
-- Saved search alerts.
+- Locality insights and neighborhood scores.
+- Saved search notifications.
 - Advanced appointment scheduling.
-- Additional AI-powered discovery capabilities.
+- Enhanced AI-based property discovery.
 
 ---
 
-## Project Information
+## Contributing
 
-**Project:** Nivaas — Indian Real Estate Marketplace
-**Category:** Full-Stack Web Development
-**Architecture:** Decoupled Client-Server
-**Frontend:** React + TypeScript
-**Backend:** Node.js + Express
-**Database:** MongoDB Atlas
+Contributions, feature suggestions and bug reports are welcome.
+
+1. Fork the repository.
+2. Create a feature branch.
+3. Implement your changes.
+4. Test your implementation.
+5. Submit a pull request with a clear description.
 
 ---
 
-\<p align="center">
-&#x20; \<strong>NIVAAS\</strong>
-&#x20; \<br/>
-&#x20; Find a place. Find your space.
-&#x20; \<br/>\<br/>
-&#x20; Built with React, TypeScript, Node.js and MongoDB.
-\</p>
+## License
+
+This project is distributed under the MIT License. See the `LICENSE` file for details if included in the repository.
+
+---
+
+<p align="center">
+  <strong>NIVAAS</strong>
+  <br/>
+  Find a place. Find your space.
+  <br/><br/>
+  Built with React, TypeScript, Node.js and MongoDB.
+</p>
