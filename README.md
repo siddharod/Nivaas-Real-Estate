@@ -378,20 +378,7 @@ npm run dev:client
 
 ---
 
-## Demo Credentials
 
-The following accounts are created through the database seed script.
-
-**Demo Password:** `Nivaas@123`
-
-| Role | Email |
-|---|---|
-| Administrator | admin@nivaas.in |
-| Agent | agent@nivaas.in |
-| Seller | seller@nivaas.in |
-| Buyer | buyer@nivaas.in |
-
-These credentials are intended for local development and demonstration purposes only. Do not use these accounts or passwords in a production environment.
 
 ---
 
