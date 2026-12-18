@@ -624,10 +624,6 @@ For additional guidelines, refer to [CONTRIBUTING.md](./CONTRIBUTING.md).
 
 ---
 
-## License
-
-This project is distributed under the MIT License, provided that the repository includes the corresponding `LICENSE` file.
-
 ---
 
 <p align="center">
