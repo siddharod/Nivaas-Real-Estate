@@ -9,6 +9,7 @@ import {
   type UpdateAppointmentStatusInput,
 } from '../validators/appointmentValidators.js';
 import { sendAppointmentNotificationEmail } from './emailService.js';
+import { createNotification } from './notificationService.js';
 
 function isPastDate(dateStr: string): boolean {
   const today = new Date();
@@ -129,6 +130,27 @@ export async function bookAppointment(
 
   const localityCity = `${property.location.locality}, ${property.location.city}`;
 
+  // Persistent notification for property owner
+  createNotification({
+    userId: ownerDoc._id,
+    type: 'appointment_updated',
+    title: 'New Viewing Request',
+    message: `${name} requested a viewing for "${property.title}" on ${input.scheduledDate} at ${input.timeSlot} IST.`,
+    link: '/appointments',
+    metadata: { appointmentId: appointment._id.toString(), propertyId: property._id.toString() },
+  }).catch(() => undefined);
+
+  if (requester?._id) {
+    createNotification({
+      userId: requester._id,
+      type: 'appointment_updated',
+      title: 'Viewing Slot Requested',
+      message: `Your viewing request for "${property.title}" on ${input.scheduledDate} at ${input.timeSlot} IST was submitted.`,
+      link: '/appointments',
+      metadata: { appointmentId: appointment._id.toString(), propertyId: property._id.toString() },
+    }).catch(() => undefined);
+  }
+
   // Send confirmation email to visitor & notification to owner
   Promise.allSettled([
     sendAppointmentNotificationEmail({
@@ -238,6 +260,28 @@ export async function changeAppointmentStatus(
     title: string;
     location: { locality: string; city: string };
   };
+
+  if (appointment.requester) {
+    createNotification({
+      userId: appointment.requester,
+      type: input.status === 'confirmed' ? 'appointment_confirmed' : 'appointment_cancelled',
+      title: input.status === 'confirmed' ? 'Viewing Confirmed' : 'Viewing Cancelled',
+      message: `Your viewing for "${propDoc.title}" on ${appointment.scheduledDate} at ${appointment.timeSlot} IST was ${input.status}.`,
+      link: '/appointments',
+      metadata: { appointmentId: appointment._id.toString() },
+    }).catch(() => undefined);
+  }
+
+  if (input.status === 'cancelled' && isRequester && !isOwner) {
+    createNotification({
+      userId: appointment.owner,
+      type: 'appointment_cancelled',
+      title: 'Visitor Cancelled Viewing',
+      message: `${appointment.guestInfo.name} cancelled the viewing for "${propDoc.title}" on ${appointment.scheduledDate} at ${appointment.timeSlot} IST.`,
+      link: '/appointments',
+      metadata: { appointmentId: appointment._id.toString() },
+    }).catch(() => undefined);
+  }
 
   sendAppointmentNotificationEmail({
     to: appointment.guestInfo.email,

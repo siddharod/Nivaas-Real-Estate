@@ -23,7 +23,7 @@ export function EditPropertyPage() {
   useEffect(() => {
     if (!id) return;
     propertiesApi
-      .getDetail(id)
+      .getDetail(id, false)
       .then((data) => setProperty(data.property))
       .catch((err) => showToast(getApiErrorMessage(err), 'error'))
       .finally(() => setLoading(false));

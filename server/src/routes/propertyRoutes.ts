@@ -4,6 +4,7 @@ import {
   deleteProperty,
   fetchHomeFeed,
   fetchMyListings,
+  fetchNearbyAmenities,
   fetchPropertyDetail,
   listProperties,
   reportProperty,
@@ -26,6 +27,7 @@ router.get(
   fetchMyListings
 );
 router.get('/', listProperties);
+router.get('/:id/amenities', fetchNearbyAmenities);
 router.get('/:id', optionalAuth, fetchPropertyDetail);
 
 router.post(

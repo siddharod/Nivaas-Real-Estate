@@ -10,6 +10,36 @@ export type PropertyStatus =
   | 'rented'
   | 'archived';
 
+export type PropertyVerificationStatus =
+  | 'unverified'
+  | 'pending'
+  | 'verified'
+  | 'rejected';
+
+export interface VerificationDocument {
+  name: string;
+  url: string;
+  fileId: string;
+  mimeType: string;
+}
+
+export interface VerificationHistoryEntry {
+  status: PropertyVerificationStatus;
+  notes?: string;
+  at: string;
+}
+
+export interface NivaasVerification {
+  status: PropertyVerificationStatus;
+  ownershipType?: 'owner' | 'authorized_agent' | 'builder';
+  submittedNotes?: string;
+  submittedAt?: string;
+  reviewedAt?: string;
+  rejectionReason?: string;
+  documents: VerificationDocument[];
+  history: VerificationHistoryEntry[];
+}
+
 export interface PropertyImage {
   url: string;
   fileId: string;
@@ -72,6 +102,7 @@ export interface Property {
   isFeatured: boolean;
   viewsCount: number;
   moderationNotes?: string;
+  nivaasVerification?: NivaasVerification;
   createdAt: string;
   updatedAt: string;
 }
@@ -89,6 +120,11 @@ export interface PropertySearchParams {
   furnishing?: FurnishingStatus | '';
   amenities?: string;
   possessionStatus?: PossessionStatus | '';
+  verifiedOnly?: 'true' | '';
+  neLat?: number;
+  neLng?: number;
+  swLat?: number;
+  swLng?: number;
   sort?: 'recent' | 'price_asc' | 'price_desc' | 'relevance' | 'area_desc';
   page?: number;
   limit?: number;
@@ -154,4 +190,143 @@ export interface ReportItem {
   status: 'open' | 'under_review' | 'resolved' | 'dismissed';
   adminNotes?: string;
   createdAt: string;
+}
+
+export interface NotificationItem {
+  _id: string;
+  type:
+    | 'appointment_confirmed'
+    | 'appointment_cancelled'
+    | 'appointment_updated'
+    | 'new_message'
+    | 'verification_updated'
+    | 'saved_search_match'
+    | 'favorite_updated'
+    | 'account_alert';
+  title: string;
+  message: string;
+  link?: string;
+  isRead: boolean;
+  createdAt: string;
+}
+
+export interface SavedSearchFilters {
+  q?: string;
+  city?: string;
+  locality?: string;
+  purpose?: ListingPurpose;
+  propertyType?: PropertyType;
+  minPrice?: number;
+  maxPrice?: number;
+  bhk?: number;
+  minCarpetArea?: number;
+  furnishing?: FurnishingStatus;
+  possessionStatus?: PossessionStatus;
+  amenities?: string[];
+}
+
+export interface SavedSearchItem {
+  _id: string;
+  name: string;
+  filters: SavedSearchFilters;
+  notificationsEnabled: boolean;
+  emailAlertsEnabled: boolean;
+  matchedPropertyIds: string[];
+  lastMatchedAt?: string;
+  createdAt: string;
+}
+
+export interface ConversationItem {
+  _id: string;
+  property: {
+    _id: string;
+    title: string;
+    slug?: string;
+    location: { locality: string; city: string };
+    price: number;
+    purpose: ListingPurpose;
+    images?: PropertyImage[];
+  };
+  buyer: {
+    _id: string;
+    name: string;
+    role: string;
+    city?: string;
+    agencyName?: string;
+  };
+  seller: {
+    _id: string;
+    name: string;
+    role: string;
+    city?: string;
+    agencyName?: string;
+    reraId?: string;
+  };
+  lastMessageText?: string;
+  lastMessageAt: string;
+  unreadCount?: number;
+  peerOnline?: boolean;
+}
+
+export interface MessageItem {
+  _id: string;
+  conversation: string;
+  sender: string;
+  body: string;
+  clientMessageId?: string;
+  readBy: string[];
+  readAt?: string;
+  createdAt: string;
+}
+
+export interface NearbyAmenityItem {
+  id: string;
+  name: string;
+  category: 'school' | 'hospital' | 'metro' | 'railway' | 'bus_stop' | 'shopping';
+  distanceMeters: number;
+  lat: number;
+  lng: number;
+}
+
+export interface PriceIntelligenceData {
+  coverage: {
+    totalSampleSize: number;
+    citiesCount: number;
+    localitiesCount: number;
+    insufficientData: boolean;
+    disclaimer: string;
+  };
+  summary: {
+    avgPrice: number;
+    avgPricePerSqFt: number;
+    avgCarpetArea: number;
+  };
+  availableCities: string[];
+  localityStats: Array<{
+    city: string;
+    locality: string;
+    label: string;
+    avgPrice: number;
+    avgPricePerSqFt: number;
+    minPrice: number;
+    maxPrice: number;
+    sampleCount: number;
+  }>;
+  priceTrends: Array<{
+    month: string;
+    avgPrice: number;
+    avgPricePerSqFt: number;
+    listingsCount: number;
+  }>;
+  segmentComparison: Array<{
+    segment: string;
+    avgPrice: number;
+    avgPricePerSqFt: number;
+    sampleCount: number;
+  }>;
+  budgetAnalysis: Array<{
+    range: string;
+    count: number;
+    avgPricePerSqFt: number;
+  }>;
 }

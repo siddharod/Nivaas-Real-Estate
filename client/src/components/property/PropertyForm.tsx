@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { z } from 'zod';
@@ -84,7 +84,16 @@ export function PropertyForm({
     initialProperty?.images ?? []
   );
   const [newFiles, setNewFiles] = useState<File[]>([]);
+  const [newFilePreviews, setNewFilePreviews] = useState<string[]>([]);
   const [imageError, setImageError] = useState('');
+
+  useEffect(() => {
+    const urls = newFiles.map((file) => URL.createObjectURL(file));
+    setNewFilePreviews(urls);
+    return () => {
+      urls.forEach((url) => URL.revokeObjectURL(url));
+    };
+  }, [newFiles]);
 
   const {
     register,
@@ -468,7 +477,7 @@ export function PropertyForm({
               className="relative aspect-[4/3] overflow-hidden rounded-xl border border-sand bg-subtle"
             >
               <img
-                src={URL.createObjectURL(file)}
+                src={newFilePreviews[idx] || ''}
                 alt={file.name}
                 className="h-full w-full object-cover"
               />

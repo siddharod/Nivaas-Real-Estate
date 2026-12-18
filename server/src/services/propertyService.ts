@@ -1,5 +1,6 @@
 import crypto from 'node:crypto';
 import mongoose, { type FilterQuery, type SortOrder } from 'mongoose';
+import { Favorite } from '../models/Favorite.js';
 import { Property, type IProperty, type IPropertyImage } from '../models/Property.js';
 import { RecentlyViewed } from '../models/RecentlyViewed.js';
 import { Report } from '../models/Report.js';
@@ -12,6 +13,8 @@ import type {
   UpdatePropertyInput,
 } from '../validators/propertyValidators.js';
 import { deleteImageKitFiles, uploadPropertyImages } from './imageService.js';
+import { createNotification } from './notificationService.js';
+import { matchPropertyAgainstSavedSearches } from './savedSearchService.js';
 
 function createUniqueSlug(title: string): string {
   const base = title
@@ -70,8 +73,10 @@ export async function createPropertyListing(
     reraNumber: input.reraNumber || undefined,
     images,
     owner: user._id,
-    status: user.role === 'admin' ? 'active' : 'active',
+    status: 'active',
   });
+
+  matchPropertyAgainstSavedSearches(property).catch(() => undefined);
 
   return property.populate('owner', 'name email phone role agencyName reraId city isVerified');
 }
@@ -127,6 +132,28 @@ export async function searchProperties(query: PropertyQueryInput) {
 
   if (query.possessionStatus) {
     filter.possessionStatus = query.possessionStatus;
+  }
+
+  if (query.verifiedOnly === 'true') {
+    filter['nivaasVerification.status'] = 'verified';
+  }
+
+  if (
+    query.neLat !== undefined &&
+    query.neLng !== undefined &&
+    query.swLat !== undefined &&
+    query.swLng !== undefined &&
+    query.neLat > query.swLat &&
+    query.neLng > query.swLng
+  ) {
+    filter['location.coordinates'] = {
+      $geoWithin: {
+        $box: [
+          [query.swLng, query.swLat],
+          [query.neLng, query.neLat],
+        ],
+      },
+    };
   }
 
   if (query.amenities) {
@@ -236,7 +263,8 @@ export async function getHomeFeed() {
 
 export async function getPropertyByIdOrSlug(
   idOrSlug: string,
-  viewerUser?: IUser
+  viewerUser?: IUser,
+  options?: { trackView?: boolean }
 ) {
   const query = mongoose.Types.ObjectId.isValid(idOrSlug)
     ? { _id: idOrSlug }
@@ -251,19 +279,21 @@ export async function getPropertyByIdOrSlug(
     throw new AppError('Property not found.', 404, 'PROPERTY_NOT_FOUND');
   }
 
+  const isOwner =
+    viewerUser && property.owner._id.toString() === viewerUser._id.toString();
   const isOwnerOrAdmin =
-    viewerUser &&
-    (viewerUser.role === 'admin' ||
-      property.owner._id.toString() === viewerUser._id.toString());
+    viewerUser && (viewerUser.role === 'admin' || isOwner);
 
   if (property.status !== 'active' && !isOwnerOrAdmin) {
     throw new AppError('This listing is currently unavailable.', 404, 'PROPERTY_UNAVAILABLE');
   }
 
-  // Increment view counter & record recently viewed if logged in
-  await Property.updateOne({ _id: property._id }, { $inc: { viewsCount: 1 } });
+  // Increment view counter only for non-owner visits when tracking is enabled
+  if (options?.trackView !== false && !isOwner) {
+    await Property.updateOne({ _id: property._id }, { $inc: { viewsCount: 1 } });
+  }
 
-  if (viewerUser) {
+  if (viewerUser && options?.trackView !== false) {
     await RecentlyViewed.findOneAndUpdate(
       { user: viewerUser._id, property: property._id },
       { viewedAt: new Date() },
@@ -282,7 +312,14 @@ export async function getPropertyByIdOrSlug(
     .limit(3)
     .lean();
 
-  return { property, similar };
+  const propertyObj = property.toObject();
+  if (!viewerUser && propertyObj.owner && typeof propertyObj.owner === 'object') {
+    const ownerObj = propertyObj.owner as unknown as Record<string, unknown>;
+    delete ownerObj.email;
+    delete ownerObj.phone;
+  }
+
+  return { property: propertyObj, similar };
 }
 
 export async function getMyListings(userId: string) {
@@ -330,6 +367,9 @@ export async function updatePropertyListing(
   const newlyUploaded = await uploadPropertyImages(files);
   property.images = [...keptImages, ...newlyUploaded];
 
+  const previousPrice = property.price;
+  const previousStatus = property.status;
+
   if (input.title !== undefined) property.title = input.title;
   if (input.description !== undefined) property.description = input.description;
   if (input.purpose !== undefined) property.purpose = input.purpose;
@@ -343,7 +383,20 @@ export async function updatePropertyListing(
       : undefined;
   }
   if (input.reraNumber !== undefined) property.reraNumber = input.reraNumber;
-  if (input.status !== undefined) property.status = input.status;
+  if (input.status !== undefined) {
+    if (
+      user.role !== 'admin' &&
+      (property.status === 'rejected' || property.status === 'pending') &&
+      input.status === 'active'
+    ) {
+      throw new AppError(
+        'Listings awaiting or failing moderation can only be reactivated by an administrator.',
+        403,
+        'MODERATION_LOCKED'
+      );
+    }
+    property.status = input.status;
+  }
 
   if (input.location) {
     property.location = {
@@ -367,6 +420,38 @@ export async function updatePropertyListing(
 
   if (removedFileIds.length > 0) {
     deleteImageKitFiles(removedFileIds).catch(() => undefined);
+  }
+
+  if (previousStatus !== 'active' && property.status === 'active') {
+    matchPropertyAgainstSavedSearches(property).catch(() => undefined);
+  }
+
+  if (
+    (input.price !== undefined && input.price !== previousPrice) ||
+    (input.status !== undefined && input.status !== previousStatus)
+  ) {
+    Favorite.find({ property: property._id })
+      .select('user')
+      .lean()
+      .then(async (favs) => {
+        const changeMsg =
+          input.price !== undefined && input.price < previousPrice
+            ? `Price reduced on your saved property "${property.title}".`
+            : `Status updated to "${property.status}" on your saved property "${property.title}".`;
+        await Promise.allSettled(
+          favs.map((f) =>
+            createNotification({
+              userId: f.user,
+              type: 'favorite_updated',
+              title: 'Saved Property Update',
+              message: changeMsg,
+              link: `/properties/${property.slug || property._id.toString()}`,
+              metadata: { propertyId: property._id.toString() },
+            })
+          )
+        );
+      })
+      .catch(() => undefined);
   }
 
   return property.populate('owner', 'name email phone role agencyName reraId isVerified');

@@ -1,11 +1,18 @@
 import { apiClient } from './client';
-import type { ApiSuccessResponse, User } from '../types/auth';
+import type { ApiSuccessResponse, NotificationPreferences, User } from '../types/auth';
 import type {
   AppointmentItem,
+  ConversationItem,
+  MessageItem,
+  NearbyAmenityItem,
+  NotificationItem,
+  PriceIntelligenceData,
   Property,
   PropertySearchParams,
   PropertyStatus,
   ReportItem,
+  SavedSearchFilters,
+  SavedSearchItem,
 } from '../types/property';
 
 export const propertiesApi = {
@@ -34,10 +41,21 @@ export const propertiesApi = {
     return { properties: data.data.properties, meta: data.meta! };
   },
 
-  async getDetail(idOrSlug: string) {
+  async getDetail(idOrSlug: string, trackView = true) {
     const { data } = await apiClient.get<
       ApiSuccessResponse<{ property: Property; similar: Property[] }>
-    >(`/properties/${encodeURIComponent(idOrSlug)}`);
+    >(`/properties/${encodeURIComponent(idOrSlug)}`, {
+      params: trackView ? undefined : { trackView: 'false' },
+    });
+    return data.data;
+  },
+
+  async getNearbyAmenities(idOrSlug: string, radius = 2000) {
+    const { data } = await apiClient.get<
+      ApiSuccessResponse<{ items: NearbyAmenityItem[]; source: 'osm_overpass' | 'unavailable' }>
+    >(`/properties/${encodeURIComponent(idOrSlug)}/amenities`, {
+      params: { radius },
+    });
     return data.data;
   },
 
@@ -355,5 +373,164 @@ export const aiApi = {
       }>
     >('/ai/search', { query, includeExternal });
     return data.data;
+  },
+};
+
+export const analyticsApi = {
+  async getPriceIntelligence(params: {
+    city?: string;
+    locality?: string;
+    purpose?: string;
+    propertyType?: string;
+    fromDate?: string;
+    toDate?: string;
+  }) {
+    const cleanParams: Record<string, string> = {};
+    for (const [k, v] of Object.entries(params)) {
+      if (v) cleanParams[k] = v;
+    }
+    const { data } = await apiClient.get<ApiSuccessResponse<PriceIntelligenceData>>(
+      '/analytics/price-intelligence',
+      { params: cleanParams }
+    );
+    return data.data;
+  },
+};
+
+export const verificationApi = {
+  async getMySubmissions() {
+    const { data } = await apiClient.get<ApiSuccessResponse<{ submissions: Property[] }>>(
+      '/verifications/my-submissions'
+    );
+    return data.data.submissions;
+  },
+
+  async submit(propertyId: string, formData: FormData) {
+    const { data } = await apiClient.post<ApiSuccessResponse<{ property: Property }>>(
+      `/verifications/${propertyId}`,
+      formData,
+      { headers: { 'Content-Type': 'multipart/form-data' } }
+    );
+    return data.data.property;
+  },
+
+  async adminList(params: { page?: number; status?: string }) {
+    const { data } = await apiClient.get<ApiSuccessResponse<{ properties: Property[] }>>(
+      '/admin/verifications',
+      { params }
+    );
+    return { properties: data.data.properties, meta: data.meta! };
+  },
+
+  async adminReview(
+    propertyId: string,
+    payload: { decision: 'verified' | 'rejected'; rejectionReason?: string }
+  ) {
+    const { data } = await apiClient.patch<ApiSuccessResponse<{ property: Property }>>(
+      `/admin/verifications/${propertyId}`,
+      payload
+    );
+    return data.data.property;
+  },
+};
+
+export const savedSearchApi = {
+  async list() {
+    const { data } = await apiClient.get<
+      ApiSuccessResponse<{ savedSearches: SavedSearchItem[] }>
+    >('/saved-searches');
+    return data.data.savedSearches;
+  },
+
+  async create(payload: {
+    name: string;
+    filters: SavedSearchFilters;
+    notificationsEnabled?: boolean;
+    emailAlertsEnabled?: boolean;
+  }) {
+    const { data } = await apiClient.post<
+      ApiSuccessResponse<{ savedSearch: SavedSearchItem }>
+    >('/saved-searches', payload);
+    return data.data.savedSearch;
+  },
+
+  async update(
+    id: string,
+    payload: {
+      name?: string;
+      notificationsEnabled?: boolean;
+      emailAlertsEnabled?: boolean;
+    }
+  ) {
+    const { data } = await apiClient.patch<
+      ApiSuccessResponse<{ savedSearch: SavedSearchItem }>
+    >(`/saved-searches/${id}`, payload);
+    return data.data.savedSearch;
+  },
+
+  async remove(id: string) {
+    await apiClient.delete(`/saved-searches/${id}`);
+  },
+};
+
+export const notificationApi = {
+  async list(page = 1, limit = 20) {
+    const { data } = await apiClient.get<
+      ApiSuccessResponse<{ notifications: NotificationItem[]; unreadCount: number }>
+    >('/notifications', { params: { page, limit } });
+    return {
+      notifications: data.data.notifications,
+      unreadCount: data.data.unreadCount,
+      meta: data.meta!,
+    };
+  },
+
+  async markRead(id: string) {
+    const { data } = await apiClient.patch<
+      ApiSuccessResponse<{ notification: NotificationItem }>
+    >(`/notifications/${id}/read`);
+    return data.data.notification;
+  },
+
+  async markAllRead() {
+    await apiClient.patch('/notifications/read-all');
+  },
+
+  async updatePreferences(payload: Partial<NotificationPreferences>) {
+    const { data } = await apiClient.patch<
+      ApiSuccessResponse<{ notificationPreferences: NotificationPreferences }>
+    >('/notifications/preferences', payload);
+    return data.data.notificationPreferences;
+  },
+};
+
+export const messagingApi = {
+  async listConversations() {
+    const { data } = await apiClient.get<
+      ApiSuccessResponse<{ conversations: ConversationItem[] }>
+    >('/messages/conversations');
+    return data.data.conversations;
+  },
+
+  async startConversation(propertyId: string) {
+    const { data } = await apiClient.post<
+      ApiSuccessResponse<{ conversation: ConversationItem }>
+    >('/messages/conversations', { propertyId });
+    return data.data.conversation;
+  },
+
+  async getMessages(conversationId: string) {
+    const { data } = await apiClient.get<
+      ApiSuccessResponse<{ conversation: ConversationItem; messages: MessageItem[] }>
+    >(`/messages/conversations/${conversationId}/messages`);
+    return data.data;
+  },
+
+  async sendMessage(conversationId: string, body: string, clientMessageId?: string) {
+    const { data } = await apiClient.post<ApiSuccessResponse<{ message: MessageItem }>>(
+      `/messages/conversations/${conversationId}/messages`,
+      { body, clientMessageId }
+    );
+    return data.data.message;
   },
 };

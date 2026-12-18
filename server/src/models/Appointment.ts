@@ -90,6 +90,8 @@ appointmentSchema.index(
     partialFilterExpression: { status: { $in: ['pending', 'confirmed'] } },
   }
 );
+appointmentSchema.index({ owner: 1, status: 1, scheduledDate: 1 });
+appointmentSchema.index({ requester: 1, scheduledDate: -1 });
 
 export const Appointment: Model<IAppointment> =
   mongoose.models.Appointment ??

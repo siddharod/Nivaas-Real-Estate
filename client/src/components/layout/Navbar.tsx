@@ -1,19 +1,25 @@
-import { useState } from 'react';
-import { Link, NavLink, useNavigate } from 'react-router-dom';
+import { useEffect, useState } from 'react';
+import { Link, NavLink, useLocation, useNavigate } from 'react-router-dom';
 import {
+  Bell,
+  BookmarkCheck,
   Building2,
   ChevronDown,
   LogOut,
   Menu,
+  MessageSquare,
   Moon,
   PlusCircle,
   Shield,
   Sparkles,
   Sun,
+  TrendingUp,
   User as UserIcon,
   X,
 } from 'lucide-react';
+import { notificationApi } from '../../api/marketplaceApi';
 import { useAuth } from '../../context/AuthContext';
+import { useSocket } from '../../context/SocketContext';
 import { useTheme } from '../../context/ThemeContext';
 import { useToast } from '../../context/ToastContext';
 import { Button } from '../ui/Button';
@@ -22,12 +28,35 @@ const aiHubEnabled = import.meta.env.VITE_ENABLE_AI_HUB === 'true';
 
 export function Navbar() {
   const { user, isAuthenticated, logout } = useAuth();
+  const { socket } = useSocket();
   const { theme, toggleTheme } = useTheme();
   const { showToast } = useToast();
   const navigate = useNavigate();
+  const location = useLocation();
 
   const [mobileOpen, setMobileOpen] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
+  const [unreadNotifications, setUnreadNotifications] = useState(0);
+
+  useEffect(() => {
+    if (!isAuthenticated) {
+      setUnreadNotifications(0);
+      return;
+    }
+    notificationApi
+      .list(1, 5)
+      .then((res) => setUnreadNotifications(res.unreadCount))
+      .catch(() => undefined);
+  }, [isAuthenticated, location.pathname]);
+
+  useEffect(() => {
+    if (!socket) return;
+    const onNew = () => setUnreadNotifications((c) => c + 1);
+    socket.on('notification:new', onNew);
+    return () => {
+      socket.off('notification:new', onNew);
+    };
+  }, [socket]);
 
   const handleLogout = async () => {
     try {
@@ -45,6 +74,9 @@ export function Navbar() {
     `text-sm font-medium transition-colors ${
       isActive ? 'text-terracotta' : 'text-ink/80 hover:text-ink'
     }`;
+
+  const currentPurpose = new URLSearchParams(location.search).get('purpose');
+  const isExplore = location.pathname === '/explore';
 
   return (
     <header className="sticky top-0 z-40 border-b border-sand bg-surface/95 backdrop-blur-sm">
@@ -65,15 +97,39 @@ export function Navbar() {
         </Link>
 
         {/* Desktop Nav */}
-        <nav className="hidden items-center gap-7 md:flex">
-          <NavLink to="/explore" className={navLinkClass}>
+        <nav className="hidden items-center gap-6 lg:flex">
+          <Link
+            to="/explore"
+            className={`text-sm font-medium transition-colors ${
+              isExplore && !currentPurpose
+                ? 'text-terracotta'
+                : 'text-ink/80 hover:text-ink'
+            }`}
+          >
             Explore
-          </NavLink>
-          <NavLink to="/explore?purpose=sale" className={navLinkClass}>
+          </Link>
+          <Link
+            to="/explore?purpose=sale"
+            className={`text-sm font-medium transition-colors ${
+              isExplore && currentPurpose === 'sale'
+                ? 'text-terracotta'
+                : 'text-ink/80 hover:text-ink'
+            }`}
+          >
             Buy
-          </NavLink>
-          <NavLink to="/explore?purpose=rent" className={navLinkClass}>
+          </Link>
+          <Link
+            to="/explore?purpose=rent"
+            className={`text-sm font-medium transition-colors ${
+              isExplore && currentPurpose === 'rent'
+                ? 'text-terracotta'
+                : 'text-ink/80 hover:text-ink'
+            }`}
+          >
             Rent
+          </Link>
+          <NavLink to="/price-intelligence" className={navLinkClass}>
+            Price Insights
           </NavLink>
           <NavLink to="/compare" className={navLinkClass}>
             Compare
@@ -96,7 +152,7 @@ export function Navbar() {
         </nav>
 
         {/* Actions */}
-        <div className="flex items-center gap-2.5">
+        <div className="flex items-center gap-2">
           <button
             type="button"
             onClick={toggleTheme}
@@ -111,77 +167,126 @@ export function Navbar() {
           </button>
 
           {isAuthenticated && user ? (
-            <div className="relative hidden md:block">
-              <button
-                type="button"
-                onClick={() => setMenuOpen((prev) => !prev)}
-                className="flex items-center gap-2 rounded-lg border border-sand bg-canvas px-3 py-1.5 text-sm font-medium text-ink hover:bg-subtle"
+            <>
+              <Link
+                to="/messages"
+                aria-label="Messages"
+                className="hidden rounded-lg border border-sand bg-canvas p-2 text-ink transition-colors hover:bg-subtle sm:inline-flex"
               >
-                <span className="flex h-6 w-6 items-center justify-center rounded-full bg-terracotta text-xs font-semibold text-white">
-                  {user.name.charAt(0).toUpperCase()}
-                </span>
-                <span className="max-w-[120px] truncate">{user.name}</span>
-                <ChevronDown className="h-3.5 w-3.5 text-muted" />
-              </button>
+                <MessageSquare className="h-4 w-4" />
+              </Link>
 
-              {menuOpen && (
-                <div
-                  onMouseLeave={() => setMenuOpen(false)}
-                  className="absolute right-0 mt-2 w-56 rounded-xl border border-sand bg-surface p-1.5 shadow-elevated"
+              <Link
+                to="/notifications"
+                aria-label="Notifications"
+                className="relative rounded-lg border border-sand bg-canvas p-2 text-ink transition-colors hover:bg-subtle"
+              >
+                <Bell className="h-4 w-4" />
+                {unreadNotifications > 0 && (
+                  <span className="absolute -right-1 -top-1 flex h-4 min-w-[16px] items-center justify-center rounded-full bg-terracotta px-1 text-[10px] font-bold text-white">
+                    {unreadNotifications > 9 ? '9+' : unreadNotifications}
+                  </span>
+                )}
+              </Link>
+
+              <div className="relative hidden md:block">
+                <button
+                  type="button"
+                  onClick={() => setMenuOpen((prev) => !prev)}
+                  className="flex items-center gap-2 rounded-lg border border-sand bg-canvas px-3 py-1.5 text-sm font-medium text-ink hover:bg-subtle"
                 >
-                  <div className="border-b border-sand px-3 py-2">
-                    <p className="truncate text-sm font-semibold text-ink">{user.name}</p>
-                    <p className="truncate text-xs capitalize text-muted">
-                      {user.role} &bull; {user.email}
-                    </p>
-                  </div>
-                  <Link
-                    to="/dashboard"
-                    onClick={() => setMenuOpen(false)}
-                    className="flex items-center gap-2 rounded-lg px-3 py-2 text-sm text-ink hover:bg-subtle"
+                  <span className="flex h-6 w-6 items-center justify-center rounded-full bg-terracotta text-xs font-semibold text-white">
+                    {user.name.charAt(0).toUpperCase()}
+                  </span>
+                  <span className="max-w-[110px] truncate">{user.name}</span>
+                  <ChevronDown className="h-3.5 w-3.5 text-muted" />
+                </button>
+
+                {menuOpen && (
+                  <div
+                    onMouseLeave={() => setMenuOpen(false)}
+                    className="absolute right-0 mt-2 w-60 rounded-xl border border-sand bg-surface p-1.5 shadow-elevated"
                   >
-                    <UserIcon className="h-4 w-4 text-muted" />
-                    Dashboard
-                  </Link>
-                  {(user.role === 'seller' || user.role === 'agent' || user.role === 'admin') && (
+                    <div className="border-b border-sand px-3 py-2">
+                      <p className="truncate text-sm font-semibold text-ink">{user.name}</p>
+                      <p className="truncate text-xs capitalize text-muted">
+                        {user.role} &bull; {user.email}
+                      </p>
+                    </div>
                     <Link
-                      to="/properties/create"
+                      to="/dashboard"
                       onClick={() => setMenuOpen(false)}
                       className="flex items-center gap-2 rounded-lg px-3 py-2 text-sm text-ink hover:bg-subtle"
                     >
-                      <PlusCircle className="h-4 w-4 text-muted" />
-                      List a Property
+                      <UserIcon className="h-4 w-4 text-muted" />
+                      Dashboard
                     </Link>
-                  )}
-                  <Link
-                    to="/profile"
-                    onClick={() => setMenuOpen(false)}
-                    className="flex items-center gap-2 rounded-lg px-3 py-2 text-sm text-ink hover:bg-subtle"
-                  >
-                    <UserIcon className="h-4 w-4 text-muted" />
-                    Profile Settings
-                  </Link>
-                  {user.role === 'admin' && (
                     <Link
-                      to="/admin"
+                      to="/messages"
                       onClick={() => setMenuOpen(false)}
-                      className="flex items-center gap-2 rounded-lg px-3 py-2 text-sm text-forest hover:bg-subtle"
+                      className="flex items-center gap-2 rounded-lg px-3 py-2 text-sm text-ink hover:bg-subtle"
                     >
-                      <Shield className="h-4 w-4" />
-                      Admin Console
+                      <MessageSquare className="h-4 w-4 text-muted" />
+                      Messages
                     </Link>
-                  )}
-                  <button
-                    type="button"
-                    onClick={handleLogout}
-                    className="flex w-full items-center gap-2 rounded-lg px-3 py-2 text-left text-sm text-red-600 hover:bg-subtle dark:text-red-400"
-                  >
-                    <LogOut className="h-4 w-4" />
-                    Sign Out
-                  </button>
-                </div>
-              )}
-            </div>
+                    <Link
+                      to="/saved-searches"
+                      onClick={() => setMenuOpen(false)}
+                      className="flex items-center gap-2 rounded-lg px-3 py-2 text-sm text-ink hover:bg-subtle"
+                    >
+                      <BookmarkCheck className="h-4 w-4 text-muted" />
+                      Saved Searches
+                    </Link>
+                    {(user.role === 'seller' || user.role === 'agent' || user.role === 'admin') && (
+                      <>
+                        <Link
+                          to="/my-listings"
+                          onClick={() => setMenuOpen(false)}
+                          className="flex items-center gap-2 rounded-lg px-3 py-2 text-sm text-ink hover:bg-subtle"
+                        >
+                          <Building2 className="h-4 w-4 text-muted" />
+                          My Listings &amp; Verification
+                        </Link>
+                        <Link
+                          to="/properties/create"
+                          onClick={() => setMenuOpen(false)}
+                          className="flex items-center gap-2 rounded-lg px-3 py-2 text-sm text-ink hover:bg-subtle"
+                        >
+                          <PlusCircle className="h-4 w-4 text-muted" />
+                          List a Property
+                        </Link>
+                      </>
+                    )}
+                    <Link
+                      to="/profile"
+                      onClick={() => setMenuOpen(false)}
+                      className="flex items-center gap-2 rounded-lg px-3 py-2 text-sm text-ink hover:bg-subtle"
+                    >
+                      <UserIcon className="h-4 w-4 text-muted" />
+                      Profile Settings
+                    </Link>
+                    {user.role === 'admin' && (
+                      <Link
+                        to="/admin"
+                        onClick={() => setMenuOpen(false)}
+                        className="flex items-center gap-2 rounded-lg px-3 py-2 text-sm text-forest hover:bg-subtle"
+                      >
+                        <Shield className="h-4 w-4" />
+                        Admin Console
+                      </Link>
+                    )}
+                    <button
+                      type="button"
+                      onClick={handleLogout}
+                      className="flex w-full items-center gap-2 rounded-lg px-3 py-2 text-left text-sm text-red-600 hover:bg-subtle dark:text-red-400"
+                    >
+                      <LogOut className="h-4 w-4" />
+                      Sign Out
+                    </button>
+                  </div>
+                )}
+              </div>
+            </>
           ) : (
             <div className="hidden items-center gap-2 md:flex">
               <Link to="/login">
@@ -201,7 +306,7 @@ export function Navbar() {
             type="button"
             onClick={() => setMobileOpen((prev) => !prev)}
             aria-label="Toggle navigation menu"
-            className="rounded-lg border border-sand p-2 text-ink md:hidden"
+            className="rounded-lg border border-sand p-2 text-ink lg:hidden"
           >
             {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
           </button>
@@ -210,10 +315,19 @@ export function Navbar() {
 
       {/* Mobile Menu */}
       {mobileOpen && (
-        <div className="border-t border-sand bg-surface px-4 py-4 md:hidden">
+        <div className="border-t border-sand bg-surface px-4 py-4 lg:hidden">
           <div className="flex flex-col gap-3">
             <Link to="/explore" onClick={() => setMobileOpen(false)} className="text-sm font-medium">
               Explore Properties
+            </Link>
+            <Link to="/explore?purpose=sale" onClick={() => setMobileOpen(false)} className="text-sm font-medium">
+              Buy Homes
+            </Link>
+            <Link to="/explore?purpose=rent" onClick={() => setMobileOpen(false)} className="text-sm font-medium">
+              Rent Homes
+            </Link>
+            <Link to="/price-intelligence" onClick={() => setMobileOpen(false)} className="inline-flex items-center gap-1.5 text-sm font-medium text-terracotta">
+              <TrendingUp className="h-4 w-4" /> Price Intelligence &amp; EMI
             </Link>
             <Link to="/compare" onClick={() => setMobileOpen(false)} className="text-sm font-medium">
               Compare Properties
@@ -230,6 +344,30 @@ export function Navbar() {
                 <Link to="/dashboard" onClick={() => setMobileOpen(false)} className="text-sm font-medium">
                   Dashboard ({user.name})
                 </Link>
+                <Link to="/messages" onClick={() => setMobileOpen(false)} className="text-sm font-medium">
+                  Messages
+                </Link>
+                <Link to="/saved-searches" onClick={() => setMobileOpen(false)} className="text-sm font-medium">
+                  Saved Searches
+                </Link>
+                <Link to="/notifications" onClick={() => setMobileOpen(false)} className="text-sm font-medium">
+                  Notifications ({unreadNotifications})
+                </Link>
+                {(user.role === 'seller' || user.role === 'agent' || user.role === 'admin') && (
+                  <>
+                    <Link to="/my-listings" onClick={() => setMobileOpen(false)} className="text-sm font-medium">
+                      My Listings
+                    </Link>
+                    <Link to="/properties/create" onClick={() => setMobileOpen(false)} className="text-sm font-medium text-terracotta">
+                      List a Property
+                    </Link>
+                  </>
+                )}
+                {user.role === 'admin' && (
+                  <Link to="/admin" onClick={() => setMobileOpen(false)} className="text-sm font-medium text-forest">
+                    Admin Console
+                  </Link>
+                )}
                 <Link to="/profile" onClick={() => setMobileOpen(false)} className="text-sm font-medium">
                   Profile Settings
                 </Link>

@@ -4,6 +4,8 @@ import {
   buildAppointmentEmail,
   buildListingStatusEmail,
   buildPasswordResetEmail,
+  buildSavedSearchAlertEmail,
+  buildVerificationStatusEmail,
   buildWelcomeEmail,
 } from '../templates/emailTemplates.js';
 
@@ -79,5 +81,36 @@ export async function sendListingStatusEmail(params: {
   moderationNotes?: string;
 }): Promise<void> {
   const template = buildListingStatusEmail(params);
+  await sendEmail({ to: params.to, ...template });
+}
+
+export async function sendVerificationStatusEmail(params: {
+  to: string;
+  ownerName: string;
+  propertyTitle: string;
+  verificationStatus: 'verified' | 'rejected';
+  rejectionReason?: string;
+}): Promise<void> {
+  const template = buildVerificationStatusEmail(params);
+  await sendEmail({ to: params.to, ...template });
+}
+
+export async function sendSavedSearchAlertEmail(params: {
+  to: string;
+  recipientName: string;
+  searchName: string;
+  propertyTitle: string;
+  localityCity: string;
+  priceFormatted: string;
+  propertySlugOrId: string;
+}): Promise<void> {
+  const template = buildSavedSearchAlertEmail({
+    recipientName: params.recipientName,
+    searchName: params.searchName,
+    propertyTitle: params.propertyTitle,
+    localityCity: params.localityCity,
+    priceFormatted: params.priceFormatted,
+    propertyUrl: `${env.CLIENT_URL}/properties/${params.propertySlugOrId}`,
+  });
   await sendEmail({ to: params.to, ...template });
 }

@@ -4,6 +4,7 @@ const links = [
   { to: '/admin', label: 'Overview', end: true },
   { to: '/admin/users', label: 'Manage Users' },
   { to: '/admin/properties', label: 'Manage Properties' },
+  { to: '/admin/verifications', label: 'Verifications' },
   { to: '/admin/appointments', label: 'Manage Appointments' },
   { to: '/admin/reports', label: 'Reported Listings' },
 ];

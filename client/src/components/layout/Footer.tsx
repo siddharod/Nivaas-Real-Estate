@@ -27,7 +27,7 @@ export function Footer() {
             <ul className="space-y-2 text-sm text-ink/85">
               <li><Link to="/explore?purpose=sale" className="hover:text-terracotta">Buy Homes</Link></li>
               <li><Link to="/explore?purpose=rent" className="hover:text-terracotta">Rent Homes</Link></li>
-              <li><Link to="/explore?propertyType=villa" className="hover:text-terracotta">Luxury Villas</Link></li>
+              <li><Link to="/price-intelligence" className="hover:text-terracotta">Price Intelligence &amp; EMI</Link></li>
               <li><Link to="/compare" className="hover:text-terracotta">Compare Properties</Link></li>
             </ul>
           </div>

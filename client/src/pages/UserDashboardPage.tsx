@@ -12,12 +12,17 @@ import {
   YAxis,
 } from 'recharts';
 import {
+  Bell,
+  BookmarkCheck,
   Building2,
   Calendar,
   Eye,
   Heart,
+  MessageSquare,
   PlusCircle,
   Settings,
+  Shield,
+  TrendingUp,
 } from 'lucide-react';
 import { dashboardApi } from '../api/marketplaceApi';
 import { getApiErrorMessage } from '../api/client';
@@ -32,8 +37,8 @@ import type { AppointmentItem, Property } from '../types/property';
 
 export function UserDashboardPage() {
   useSEO({
-    title: 'Member Dashboard',
-    description: 'Overview of your saved residences, upcoming viewings, and property listings on Nivaas.',
+    title: 'Dashboard',
+    description: 'Role-tailored workspace for buyers, property owners, and RERA advisors on Nivaas.',
   });
 
   const { user } = useAuth();
@@ -65,36 +70,53 @@ export function UserDashboardPage() {
       .finally(() => setLoading(false));
   }, [showToast]);
 
-  const canList =
-    user?.role === 'seller' || user?.role === 'agent' || user?.role === 'admin';
+  const role = user?.role ?? 'buyer';
+  const canList = role === 'seller' || role === 'agent' || role === 'admin';
+  const roleLabel =
+    role === 'agent'
+      ? 'Advisor / Brokerage Workspace'
+      : role === 'seller'
+        ? 'Property Owner Workspace'
+        : role === 'admin'
+          ? 'Administrator Workspace'
+          : 'Buyer & Tenant Workspace';
 
   const PIE_COLORS = ['#A66A45', '#35483D', '#77766F'];
 
   return (
     <div className="mx-auto max-w-7xl space-y-8 px-4 py-10 sm:px-6 lg:px-8">
-      {/* Header & Quick Nav */}
+      {/* Header & Role Quick Nav */}
       <div className="flex flex-wrap items-center justify-between gap-4">
         <div>
           <p className="text-xs font-semibold uppercase tracking-[0.18em] text-terracotta">
-            Personal Workspace
+            {roleLabel}
           </p>
           <h1 className="mt-1 font-serif text-3xl font-semibold text-ink">
             Welcome back, {user?.name}
           </h1>
           <p className="mt-1 text-sm text-muted">
-            Track your saved residences, viewing schedule, and listing performance.
+            {role === 'buyer'
+              ? 'Manage your shortlisted homes, saved search alerts, viewing slots, and conversations.'
+              : role === 'agent'
+                ? 'Track client site visits, RERA-tagged inventory, verification status, and buyer messages.'
+                : 'Monitor property views, visitor viewing bookings, and verification progress.'}
           </p>
         </div>
 
         <div className="flex flex-wrap gap-2">
-          <Link to="/saved">
+          <Link to="/messages">
             <Button variant="outline" size="sm">
-              <Heart className="h-4 w-4" /> Saved
+              <MessageSquare className="h-4 w-4" /> Messages
             </Button>
           </Link>
-          <Link to="/recently-viewed">
+          <Link to="/notifications">
             <Button variant="outline" size="sm">
-              <Eye className="h-4 w-4" /> Recently Viewed
+              <Bell className="h-4 w-4" /> Notifications
+            </Button>
+          </Link>
+          <Link to="/saved-searches">
+            <Button variant="outline" size="sm">
+              <BookmarkCheck className="h-4 w-4" /> Saved Searches
             </Button>
           </Link>
           <Link to="/appointments">
@@ -116,6 +138,13 @@ export function UserDashboardPage() {
               </Link>
             </>
           )}
+          {role === 'admin' && (
+            <Link to="/admin">
+              <Button variant="secondary" size="sm">
+                <Shield className="h-4 w-4" /> Admin Console
+              </Button>
+            </Link>
+          )}
           <Link to="/profile">
             <Button variant="ghost" size="sm">
               <Settings className="h-4 w-4" /> Settings
@@ -132,44 +161,62 @@ export function UserDashboardPage() {
         </div>
       ) : (
         <>
-          {/* Stat Cards */}
+          {/* Role-Specific Stat Cards */}
           <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
             <Link
               to="/saved"
               className="rounded-2xl border border-sand bg-surface p-5 shadow-card transition-colors hover:border-terracotta"
             >
-              <p className="text-xs font-semibold uppercase tracking-wider text-muted">
-                Saved Properties
+              <p className="flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-muted">
+                <Heart className="h-3.5 w-3.5 text-terracotta" /> Saved Properties
               </p>
               <p className="mt-2 font-serif text-3xl font-semibold text-ink">
                 {data.stats.savedCount}
               </p>
             </Link>
+
             <Link
               to="/appointments"
               className="rounded-2xl border border-sand bg-surface p-5 shadow-card transition-colors hover:border-terracotta"
             >
-              <p className="text-xs font-semibold uppercase tracking-wider text-muted">
-                Upcoming Viewings
+              <p className="flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-muted">
+                <Calendar className="h-3.5 w-3.5 text-terracotta" /> Upcoming Viewings
               </p>
               <p className="mt-2 font-serif text-3xl font-semibold text-terracotta">
                 {data.stats.upcomingAppointmentsCount}
               </p>
             </Link>
-            <Link
-              to="/recently-viewed"
-              className="rounded-2xl border border-sand bg-surface p-5 shadow-card transition-colors hover:border-terracotta"
-            >
-              <p className="text-xs font-semibold uppercase tracking-wider text-muted">
-                Recently Viewed
-              </p>
-              <p className="mt-2 font-serif text-3xl font-semibold text-ink">
-                {data.stats.recentlyViewedCount}
-              </p>
-            </Link>
+
+            {canList ? (
+              <Link
+                to="/my-listings"
+                className="rounded-2xl border border-sand bg-surface p-5 shadow-card transition-colors hover:border-terracotta"
+              >
+                <p className="flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-muted">
+                  <Building2 className="h-3.5 w-3.5 text-forest" /> Active Inventory
+                </p>
+                <p className="mt-2 font-serif text-3xl font-semibold text-ink">
+                  {data.stats.myListingsCount}
+                </p>
+              </Link>
+            ) : (
+              <Link
+                to="/recently-viewed"
+                className="rounded-2xl border border-sand bg-surface p-5 shadow-card transition-colors hover:border-terracotta"
+              >
+                <p className="flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-muted">
+                  <Eye className="h-3.5 w-3.5 text-forest" /> Recently Viewed
+                </p>
+                <p className="mt-2 font-serif text-3xl font-semibold text-ink">
+                  {data.stats.recentlyViewedCount}
+                </p>
+              </Link>
+            )}
+
             <div className="rounded-2xl border border-sand bg-surface p-5 shadow-card">
-              <p className="text-xs font-semibold uppercase tracking-wider text-muted">
-                {canList ? 'My Listing Views' : 'Past Viewings'}
+              <p className="flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-muted">
+                <TrendingUp className="h-3.5 w-3.5 text-forest" />
+                {canList ? 'Total Listing Views' : 'Past Viewings'}
               </p>
               <p className="mt-2 font-serif text-3xl font-semibold text-forest">
                 {canList
@@ -178,6 +225,26 @@ export function UserDashboardPage() {
               </p>
             </div>
           </div>
+
+          {/* Agent RERA / Verification Banner */}
+          {role === 'agent' && (
+            <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-sand bg-surface p-5 shadow-card">
+              <div>
+                <p className="text-xs font-semibold uppercase tracking-wider text-forest">
+                  Advisor Credentials
+                </p>
+                <p className="mt-1 text-sm text-ink">
+                  {user?.agencyName || 'Independent Advisor'} &bull;{' '}
+                  {user?.reraId ? `RERA ID: ${user.reraId}` : 'Add your RERA ID in Profile Settings'}
+                </p>
+              </div>
+              <Link to="/my-listings">
+                <Button size="sm" variant="outline">
+                  Manage Listings &amp; Verification
+                </Button>
+              </Link>
+            </div>
+          )}
 
           {/* Analytics Charts */}
           <div className="grid gap-6 lg:grid-cols-2">
@@ -199,7 +266,9 @@ export function UserDashboardPage() {
 
             <div className="rounded-2xl border border-sand bg-surface p-6 shadow-card">
               <h2 className="font-serif text-xl font-semibold text-ink">
-                Portfolio &amp; Viewing Split
+                {canList && data.stats.myListingsCount > 0
+                  ? 'My Portfolio Split (Sale vs. Rent)'
+                  : 'Viewing Activity Split'}
               </h2>
               <div className="mt-4 h-56 w-full">
                 <ResponsiveContainer width="100%" height="100%">

@@ -30,6 +30,8 @@ export function sanitizeRequest(req: Request, _res: Response, next: NextFunction
     for (const key of Object.keys(req.query)) {
       if (!(key in sanitizedQuery)) {
         delete req.query[key];
+      } else {
+        req.query[key] = sanitizedQuery[key] as Request['query'][string];
       }
     }
   }

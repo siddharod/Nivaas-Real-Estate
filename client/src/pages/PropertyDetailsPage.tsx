@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { Link, useParams } from 'react-router-dom';
+import { Link, useNavigate, useParams } from 'react-router-dom';
 import {
   BedDouble,
   Building2,
@@ -10,13 +10,20 @@ import {
   Heart,
   MapPin,
   Maximize2,
+  MessageSquare,
   Scale,
   Share2,
   ShieldCheck,
 } from 'lucide-react';
-import { appointmentsApi, favoritesApi, propertiesApi } from '../api/marketplaceApi';
+import {
+  appointmentsApi,
+  favoritesApi,
+  messagingApi,
+  propertiesApi,
+} from '../api/marketplaceApi';
 import { getApiErrorMessage } from '../api/client';
 import { PropertyMap } from '../components/map/PropertyMap';
+import { EmiCalculator } from '../components/property/EmiCalculator';
 import { PropertyCard } from '../components/property/PropertyCard';
 import { PropertyGallery } from '../components/property/PropertyGallery';
 import { Badge } from '../components/ui/Badge';
@@ -27,19 +34,23 @@ import { useAuth } from '../context/AuthContext';
 import { useCompare } from '../context/CompareContext';
 import { useToast } from '../context/ToastContext';
 import { useSEO } from '../hooks/useSEO';
-import type { Property } from '../types/property';
+import type { NearbyAmenityItem, Property } from '../types/property';
 import { formatExactINR, formatINR } from '../utils/currency';
 
 export function PropertyDetailsPage() {
   const { id } = useParams<{ id: string }>();
+  const navigate = useNavigate();
   const { user, isAuthenticated } = useAuth();
   const { isInCompare, toggleCompare } = useCompare();
   const { showToast } = useToast();
 
   const [property, setProperty] = useState<Property | null>(null);
   const [similar, setSimilar] = useState<Property[]>([]);
+  const [nearbyAmenities, setNearbyAmenities] = useState<NearbyAmenityItem[]>([]);
+  const [amenitiesSource, setAmenitiesSource] = useState<'osm_overpass' | 'unavailable'>('unavailable');
   const [loading, setLoading] = useState(true);
   const [isSaved, setIsSaved] = useState(false);
+  const [startingChat, setStartingChat] = useState(false);
 
   // Booking widget state
   const tomorrow = new Date(Date.now() + 86400000).toISOString().slice(0, 10);
@@ -80,6 +91,14 @@ export function PropertyDetailsPage() {
         showToast(getApiErrorMessage(err, 'Property not found.'), 'error');
       })
       .finally(() => setLoading(false));
+
+    propertiesApi
+      .getNearbyAmenities(id, 2000)
+      .then((res) => {
+        setNearbyAmenities(res.items);
+        setAmenitiesSource(res.source);
+      })
+      .catch(() => undefined);
   }, [id, showToast]);
 
   useEffect(() => {
@@ -131,6 +150,24 @@ export function PropertyDetailsPage() {
       showToast('Listing link copied to clipboard.', 'success');
     } catch {
       showToast('Copy the page URL from your browser address bar.', 'info');
+    }
+  };
+
+  const handleMessageSeller = async () => {
+    if (!property) return;
+    if (!isAuthenticated) {
+      showToast('Please sign in to message the property owner or advisor.', 'info');
+      navigate(`/login?redirect=${encodeURIComponent(window.location.pathname)}`);
+      return;
+    }
+    setStartingChat(true);
+    try {
+      const conv = await messagingApi.startConversation(property._id);
+      navigate(`/messages?conversation=${conv._id}`);
+    } catch (error) {
+      showToast(getApiErrorMessage(error, 'Could not start conversation.'), 'error');
+    } finally {
+      setStartingChat(false);
     }
   };
 
@@ -228,6 +265,12 @@ export function PropertyDetailsPage() {
                   ? 'Ready to Move'
                   : 'Under Construction'}
               </Badge>
+              {property.nivaasVerification?.status === 'verified' && (
+                <Badge tone="terracotta">
+                  <ShieldCheck className="mr-1 h-3 w-3" />
+                  Nivaas Verified
+                </Badge>
+              )}
               {property.reraNumber && (
                 <Badge tone="forest" className="font-mono">
                   RERA: {property.reraNumber}
@@ -390,11 +433,57 @@ export function PropertyDetailsPage() {
             </section>
           )}
 
-          {/* Location Map */}
-          <section className="space-y-3">
-            <h2 className="font-serif text-2xl font-semibold text-ink">Neighbourhood Map</h2>
-            <PropertyMap properties={[property]} heightClass="h-72" zoom={14} />
+          {/* Location Map & Nearby Amenities */}
+          <section className="space-y-4">
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <h2 className="font-serif text-2xl font-semibold text-ink">
+                Neighbourhood Map &amp; Nearby Amenities
+              </h2>
+              <span className="text-xs text-muted">
+                Powered by OpenStreetMap (within 2 km)
+              </span>
+            </div>
+            <PropertyMap
+              properties={[property]}
+              amenities={nearbyAmenities}
+              heightClass="h-80"
+              zoom={14}
+            />
+
+            {nearbyAmenities.length > 0 ? (
+              <div className="grid gap-2.5 sm:grid-cols-2 lg:grid-cols-3">
+                {nearbyAmenities.slice(0, 9).map((item) => (
+                  <div
+                    key={item.id}
+                    className="flex items-center justify-between rounded-xl border border-sand bg-surface px-3.5 py-2.5 text-xs"
+                  >
+                    <div className="min-w-0 pr-2">
+                      <p className="truncate font-semibold text-ink">{item.name}</p>
+                      <p className="capitalize text-muted">
+                        {item.category.replace('_', ' ')}
+                      </p>
+                    </div>
+                    <span className="shrink-0 font-mono text-terracotta">
+                      {item.distanceMeters >= 1000
+                        ? `${(item.distanceMeters / 1000).toFixed(1)} km`
+                        : `${item.distanceMeters} m`}
+                    </span>
+                  </div>
+                ))}
+              </div>
+            ) : (
+              <p className="text-xs text-muted">
+                {amenitiesSource === 'osm_overpass'
+                  ? 'No tagged transit or civic amenities returned within 2 km for these coordinates.'
+                  : 'Nearby OpenStreetMap amenity highlights could not be loaded right now; interactive map location remains active.'}
+              </p>
+            )}
           </section>
+
+          {/* Home Loan EMI Calculator */}
+          {property.purpose === 'sale' && (
+            <EmiCalculator initialPropertyPrice={property.price} />
+          )}
         </div>
 
         {/* Right Sticky Booking & Owner Column */}
@@ -518,8 +607,31 @@ export function PropertyDetailsPage() {
                 Agent RERA: {property.owner.reraId}
               </p>
             )}
+            <div className="mt-3 rounded-xl border border-sand bg-canvas p-3 text-xs">
+              <p className="font-semibold text-ink">
+                Nivaas Platform Verification:{' '}
+                <span className="capitalize text-terracotta">
+                  {property.nivaasVerification?.status ?? 'unverified'}
+                </span>
+              </p>
+              <p className="mt-1 text-[11px] text-muted">
+                Nivaas verification reflects internal document checks and is distinct from government RERA registration.
+              </p>
+            </div>
             {property.owner?.bio && (
               <p className="mt-3 text-xs leading-relaxed text-muted">{property.owner.bio}</p>
+            )}
+            {(!user || user.id !== property.owner?._id) && (
+              <Button
+                variant="secondary"
+                size="md"
+                isLoading={startingChat}
+                onClick={handleMessageSeller}
+                className="mt-4 w-full"
+              >
+                <MessageSquare className="h-4 w-4" />
+                Message Seller / Advisor
+              </Button>
             )}
             <div className="mt-4 flex items-center gap-2 border-t border-sand pt-3 text-xs text-muted">
               <Building2 className="h-3.5 w-3.5" />

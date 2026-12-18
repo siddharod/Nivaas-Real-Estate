@@ -15,6 +15,7 @@ export async function getAdminOverview() {
     activeListings,
     pendingListings,
     reportedListings,
+    pendingVerifications,
     usersByRole,
     propertiesByCity,
     appointmentsByStatus,
@@ -25,6 +26,7 @@ export async function getAdminOverview() {
     Property.countDocuments({ status: 'active' }),
     Property.countDocuments({ status: 'pending' }),
     Report.countDocuments({ status: { $in: ['open', 'under_review'] } }),
+    Property.countDocuments({ 'nivaasVerification.status': 'pending' }),
     User.aggregate<{ _id: string; count: number }>([
       { $group: { _id: '$role', count: { $sum: 1 } } },
     ]),
@@ -46,6 +48,7 @@ export async function getAdminOverview() {
       activeListings,
       pendingListings,
       reportedListings,
+      pendingVerifications,
     },
     charts: {
       usersByRole: usersByRole.map((r) => ({ role: r._id, count: r.count })),

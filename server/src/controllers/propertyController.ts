@@ -1,5 +1,8 @@
 import type { Request, Response } from 'express';
+import mongoose from 'mongoose';
 import type { AuthenticatedRequest } from '../middleware/auth.js';
+import { Property } from '../models/Property.js';
+import { getNearbyAmenities } from '../services/nearbyAmenitiesService.js';
 import {
   createPropertyListing,
   deletePropertyListing,
@@ -33,7 +36,27 @@ export const fetchHomeFeed = asyncHandler(async (_req: Request, res: Response) =
 
 export const fetchPropertyDetail = asyncHandler(
   async (req: AuthenticatedRequest, res: Response) => {
-    const data = await getPropertyByIdOrSlug(String(req.params.id), req.user);
+    const trackView = req.query.trackView !== 'false';
+    const data = await getPropertyByIdOrSlug(String(req.params.id), req.user, {
+      trackView,
+    });
+    sendSuccess(res, data);
+  }
+);
+
+export const fetchNearbyAmenities = asyncHandler(
+  async (req: Request, res: Response) => {
+    const idOrSlug = String(req.params.id);
+    const query = mongoose.Types.ObjectId.isValid(idOrSlug)
+      ? { _id: idOrSlug }
+      : { slug: idOrSlug.toLowerCase() };
+    const property = await Property.findOne(query).select('location.coordinates').lean();
+    if (!property) {
+      throw new AppError('Property not found.', 404, 'PROPERTY_NOT_FOUND');
+    }
+    const [lng, lat] = property.location.coordinates.coordinates;
+    const radius = Math.min(5000, Math.max(500, Number(req.query.radius || 2000)));
+    const data = await getNearbyAmenities(lat, lng, radius);
     sendSuccess(res, data);
   }
 );

@@ -141,12 +141,23 @@ export function PropertyCard({
 
           <div className="mt-3 flex items-center justify-between text-[11px] text-muted">
             <span className="capitalize">{property.specs.furnishing}</span>
-            {property.reraNumber && (
-              <span className="inline-flex items-center gap-1 font-mono text-forest">
-                <ShieldCheck className="h-3 w-3" />
-                RERA
-              </span>
-            )}
+            <div className="flex items-center gap-2">
+              {property.nivaasVerification?.status === 'verified' && (
+                <span
+                  title="Nivaas internal document verification complete (separate from RERA)"
+                  className="inline-flex items-center gap-1 font-semibold text-terracotta"
+                >
+                  <ShieldCheck className="h-3 w-3" />
+                  Nivaas Verified
+                </span>
+              )}
+              {property.reraNumber && (
+                <span className="inline-flex items-center gap-1 font-mono text-forest">
+                  <ShieldCheck className="h-3 w-3" />
+                  RERA
+                </span>
+              )}
+            </div>
           </div>
         </div>
       </div>

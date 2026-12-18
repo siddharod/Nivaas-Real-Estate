@@ -4,6 +4,7 @@
   <strong>Find a place. Find your space.</strong>
 </p>
 
+<<<<<<< HEAD
 <p align="center">
   A modern, full-stack real estate marketplace built to simplify property discovery, listing management and site-visit scheduling across India.
 </p>
@@ -100,11 +101,15 @@ The platform also incorporates RERA-aware property information, interactive map 
 - Feature-flag-controlled AI functionality.
 
 The core marketplace is designed to work independently of the optional AI module.
+=======
+Nivaas is a full-stack Indian real estate marketplace connecting buyers, tenants, property owners, and RERA-registered advisors. It features verified listing workflows, backend-driven search, split-screen OpenStreetMap discovery with visible-bounds filtering and nearby amenities, real-time Socket.IO messaging, Property Price Intelligence, an integrated Home Loan EMI calculator, saved search smart alerts, and an optional AI Property Hub.
+>>>>>>> 8063c6e (Updated project files and features)
 
 ---
 
-## Tech Stack
+## Live Demo & Media Placeholders
 
+<<<<<<< HEAD
 | Category | Technologies |
 |---|---|
 | Frontend | React 19, TypeScript, Vite |
@@ -347,9 +352,73 @@ VITE_ENABLE_AI_HUB=false
 Run the database seed script:
 
 ```bash
+=======
+- **Frontend (Vercel)**: `https://<your-vercel-app>.vercel.app` *(Deploy `client/` to populate)*
+- **Backend API (Render)**: `https://<your-render-api>.onrender.com/api/health` *(Deploy `server/` to populate)*
+- **Screenshots**: Add UI screenshots of Home, Explore Split-Map, Price Intelligence, and Messaging under `docs/screenshots/`.
+- **Demo Video**: Link your walkthrough recording here once published.
+
+---
+
+## Key Features
+
+- **Advanced Property Search & Split-Screen Map Discovery**: Filter by city, locality, Buy/Rent, property type, INR budget, BHK, carpet area, furnishing, amenities, possession status, Nivaas Verified status, and visible Leaflet map bounds (`neLat`, `neLng`, `swLat`, `swLng`), plus OpenStreetMap Overpass nearby amenities (schools, hospitals, metro, railway, bus stops, shopping).
+- **Property Price Intelligence & Home Loan EMI Calculator**: Real MongoDB aggregations computing locality averages, ₹/sq.ft benchmarks, monthly listing trends, residential vs. commercial splits, budget distribution, sample-size transparency, and an interactive Home Loan EMI calculator with principal vs. interest charts.
+- **Real-Time Buyer–Seller Messaging (Socket.IO)**: Cookie-authenticated Socket.IO chat with 1-on-1 property conversations, unread counters, read receipts, online/offline presence, and idempotent message persistence.
+- **Property Verification System**: Sellers/agents upload supporting ownership/authorization documents (PDF/JPG/PNG via ImageKit); Admins approve or reject with reasons and full history. Nivaas platform verification is kept strictly separate from government RERA registration.
+- **Saved Searches & Centralized Notification Center**: Name and save filter sets, toggle in-app/email alerts with duplicate-alert prevention, and manage all notifications and preferences in `/notifications`.
+- **Appointments, Favorites & Comparison**: Conflict-free IST viewing slots (guest & member) backed by a MongoDB partial unique index, shortlist saving, and up-to-3 side-by-side comparison.
+- **Role-Specific Dashboards & Admin Console**: Tailored Buyer, Seller, Agent, and Admin workspaces with Recharts analytics and moderation queues.
+- **Optional AI Property Hub**: Natural-language search intent parsing (`ENABLE_AI_HUB` / `VITE_ENABLE_AI_HUB`), graceful disabled state, and optional Firecrawl web discovery.
+
+---
+
+## Technology Stack
+
+- **Frontend**: React 19, TypeScript (strict), Vite, Tailwind CSS, React Router, Axios, React Hook Form, Zod, Lucide React, Recharts, Leaflet, OpenStreetMap, Socket.IO Client, Vitest + React Testing Library.
+- **Backend**: Node.js, Express, TypeScript (strict), MongoDB Atlas, Mongoose, Socket.IO, JWT (HTTP-only cookies), bcrypt, Nodemailer, Multer, ImageKit, Helmet, express-rate-limit, Zod, Vitest + Supertest.
+
+---
+
+## Architecture & Schema
+
+See [ARCHITECTURE.md](ARCHITECTURE.md) for system diagrams and [API_DOCUMENTATION.md](API_DOCUMENTATION.md) for endpoint contracts.
+
+```text
+NIVAAS/
+├── .github/workflows/ci.yml   # GitHub Actions CI pipeline
+├── client/                    # React + TypeScript + Vite SPA (Vercel)
+├── server/                    # Express + Socket.IO + Mongoose API (Render)
+├── ARCHITECTURE.md
+├── API_DOCUMENTATION.md
+├── PROJECT_AUDIT.md
+├── CONTRIBUTING.md
+└── render.yaml
+```
+
+### Core Collections
+`User`, `Property` (with `nivaasVerification` & `2dsphere` index), `Appointment` (partial unique slot index), `Conversation`, `Message`, `SavedSearch`, `Notification`, `Favorite`, `RecentlyViewed`, `Report`, `NewsletterSubscriber`, `ContactInquiry`.
+
+---
+
+## Installation & Local Development
+
+```powershell
+# 1. Install dependencies
+npm --prefix server install
+npm --prefix client install
+
+# 2. Configure environment files
+Copy-Item server\.env.example server\.env
+Copy-Item client\.env.example client\.env
+# Edit server\.env with your MongoDB Atlas URI, JWT_SECRET, SMTP, and ImageKit keys
+
+# 3. Seed demo users & curated Indian listings (optional)
+>>>>>>> 8063c6e (Updated project files and features)
 npm --prefix server run seed
 ```
 
+<<<<<<< HEAD
 This populates the database with sample users, properties, appointments and reports.
 
 ### 7. Start the Application
@@ -359,6 +428,9 @@ Run the backend and frontend in separate terminals.
 **Terminal 1 — Backend**
 
 ```bash
+=======
+# 4. Start backend & frontend in separate terminals
+>>>>>>> 8063c6e (Updated project files and features)
 npm run dev:server
 ```
 
@@ -368,6 +440,7 @@ npm run dev:server
 npm run dev:client
 ```
 
+<<<<<<< HEAD
 ### 8. Access the Application
 
 | Service | URL |
@@ -457,6 +530,14 @@ All backend endpoints are available under the `/api` prefix.
 | POST | `/api/ai/search` | AI property search |
 | POST | `/api/public/newsletter` | Newsletter subscription |
 | POST | `/api/public/contact` | Contact form |
+=======
+### Demo Accounts (`npm --prefix server run seed`)
+Password for all demo accounts: `Nivaas@123`
+- **Admin**: `admin@nivaas.in`
+- **Agent**: `agent@nivaas.in`
+- **Seller**: `seller@nivaas.in`
+- **Buyer**: `buyer@nivaas.in`
+>>>>>>> 8063c6e (Updated project files and features)
 
 ---
 
@@ -482,6 +563,7 @@ npm run build
 
 ### Local Development Verification
 
+<<<<<<< HEAD
 The following checks were performed during local development:
 
 | Component | Result |
@@ -500,11 +582,19 @@ Health endpoint:
 Featured property feed:
 
 `http://localhost:5000/api/properties/home-feed`
+=======
+## Security Highlights
+
+- HTTP-only JWT cookies (`sameSite: 'none'; secure: true` in production) shared across REST and Socket.IO handshakes.
+- Deep query/body NoSQL operator sanitization, Zod schema validation, file magic-byte signature verification, HTML escaping in email templates and Leaflet map popups, strict CORS allowlists, and route-specific rate limiters (`auth`, `ai`, `messages`).
+- No secrets are ever exposed in `client/` bundles.
+>>>>>>> 8063c6e (Updated project files and features)
 
 ---
 
-## Production Deployment
+## Deployment (Vercel + Render + MongoDB Atlas)
 
+<<<<<<< HEAD
 Nivaas uses the following deployment architecture:
 
 | Service | Platform |
@@ -609,3 +699,16 @@ This project is distributed under the MIT License. See the `LICENSE` file for de
   <br/><br/>
   Built with React, TypeScript, Node.js and MongoDB.
 </p>
+=======
+1. **MongoDB Atlas**: Provision cluster, configure network access, copy `MONGODB_URI`.
+2. **Render (`server/`)**: Use `render.yaml` (`rootDir: server`, `buildCommand: npm install && npm run build`, `startCommand: npm run start`, health check `/api/health`). Set `NODE_ENV=production`, `CLIENT_URL`, `CORS_ORIGINS`, `MONGODB_URI`, `JWT_SECRET`, SMTP, and ImageKit keys.
+3. **Vercel (`client/`)**: Import repo with Root Directory `client`. `client/vercel.json` handles SPA rewrites. Set `VITE_API_URL=https://<render-service>.onrender.com/api`.
+
+---
+
+## Roadmap
+
+- Multi-language Indian regional support (Hindi, Marathi, Kannada).
+- Automated Playwright browser E2E suite in CI alongside Vitest integration tests.
+- Saved property price-history sparkline tracking over extended time horizons.
+>>>>>>> 8063c6e (Updated project files and features)

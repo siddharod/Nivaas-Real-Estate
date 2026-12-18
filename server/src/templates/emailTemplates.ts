@@ -190,3 +190,84 @@ export function buildListingStatusEmail(params: {
     text,
   };
 }
+
+export function buildVerificationStatusEmail(params: {
+  ownerName: string;
+  propertyTitle: string;
+  verificationStatus: 'verified' | 'rejected';
+  rejectionReason?: string;
+}): { subject: string; html: string; text: string } {
+  const safeName = escapeHtml(params.ownerName);
+  const safeTitle = escapeHtml(params.propertyTitle);
+  const isApproved = params.verificationStatus === 'verified';
+  const safeReason = params.rejectionReason ? escapeHtml(params.rejectionReason) : '';
+
+  const html = wrapEditorialLayout(
+    `Property Verification ${isApproved ? 'Approved' : 'Update'}: ${safeTitle}`,
+    `Nivaas property verification status update for ${safeTitle}`,
+    `
+      <h1 style="margin:0 0 16px 0;font-family:Georgia,serif;font-size:24px;font-weight:600;color:#202321;">
+        Nivaas Verification ${isApproved ? 'Approved' : 'Requires Attention'}
+      </h1>
+      <p style="margin:0 0 16px 0;font-size:15px;line-height:1.7;color:#202321;">
+        Hi ${safeName}, our verification review for <strong>${safeTitle}</strong> is complete.
+      </p>
+      <p style="margin:0 0 16px 0;font-size:15px;line-height:1.7;color:#202321;">
+        Status: <strong style="color:${isApproved ? '#35483D' : '#A66A45'};">${isApproved ? 'NIVAAS VERIFIED' : 'REJECTED'}</strong>
+      </p>
+      ${safeReason ? `<p style="margin:0 0 16px 0;font-size:14px;color:#77766F;background:#F8F7F4;padding:12px 16px;border-radius:8px;border:1px solid #E8E5DF;">Reviewer note: ${safeReason}</p>` : ''}
+      <p style="margin:0;font-size:12px;color:#77766F;">
+        Note: Nivaas internal verification confirms document review on our platform and is separate from government RERA registration.
+      </p>
+    `
+  );
+
+  const text = `Hi ${params.ownerName}, Nivaas verification for "${params.propertyTitle}" is ${params.verificationStatus}.${params.rejectionReason ? ` Reason: ${params.rejectionReason}` : ''}`;
+
+  return {
+    subject: `Nivaas Verification ${isApproved ? 'Approved' : 'Update'}: ${params.propertyTitle}`,
+    html,
+    text,
+  };
+}
+
+export function buildSavedSearchAlertEmail(params: {
+  recipientName: string;
+  searchName: string;
+  propertyTitle: string;
+  localityCity: string;
+  priceFormatted: string;
+  propertyUrl: string;
+}): { subject: string; html: string; text: string } {
+  const safeName = escapeHtml(params.recipientName);
+  const safeSearch = escapeHtml(params.searchName);
+  const safeTitle = escapeHtml(params.propertyTitle);
+  const safeLoc = escapeHtml(params.localityCity);
+  const safePrice = escapeHtml(params.priceFormatted);
+  const safeUrl = escapeHtml(params.propertyUrl);
+
+  const html = wrapEditorialLayout(
+    `New Match for "${safeSearch}"`,
+    `${safeTitle} matches your saved search on Nivaas.`,
+    `
+      <h1 style="margin:0 0 16px 0;font-family:Georgia,serif;font-size:24px;font-weight:600;color:#202321;">New property matching "${safeSearch}"</h1>
+      <p style="margin:0 0 16px 0;font-size:15px;line-height:1.7;color:#202321;">
+        Hi ${safeName}, a newly published residence on Nivaas matches your saved search criteria:
+      </p>
+      <div style="background:#F8F7F4;border:1px solid #E8E5DF;border-radius:8px;padding:16px;margin-bottom:20px;">
+        <p style="margin:0 0 6px 0;font-size:16px;font-weight:600;color:#202321;">${safeTitle}</p>
+        <p style="margin:0 0 6px 0;font-size:14px;color:#77766F;">${safeLoc}</p>
+        <p style="margin:0;font-size:15px;font-weight:700;color:#A66A45;">${safePrice}</p>
+      </div>
+      <a href="${safeUrl}" style="display:inline-block;background-color:#A66A45;color:#FFFFFF;text-decoration:none;padding:12px 24px;border-radius:8px;font-size:14px;font-weight:600;">View Property</a>
+    `
+  );
+
+  const text = `Hi ${params.recipientName}, "${params.propertyTitle}" (${params.localityCity}, ${params.priceFormatted}) matches your saved search "${params.searchName}". View: ${params.propertyUrl}`;
+
+  return {
+    subject: `Nivaas Alert: New match for "${params.searchName}"`,
+    html,
+    text,
+  };
+}

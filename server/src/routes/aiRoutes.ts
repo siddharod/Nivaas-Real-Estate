@@ -1,6 +1,7 @@
 import { Router, type Request, type Response } from 'express';
 import { z } from 'zod';
 import { env } from '../config/env.js';
+import { aiRateLimiter } from '../middleware/rateLimiter.js';
 import { validateRequest } from '../middleware/validate.js';
 import { runAiPropertyDiscovery } from '../services/aiService.js';
 import { sendSuccess } from '../utils/apiResponse.js';
@@ -25,6 +26,7 @@ router.get('/status', (_req: Request, res: Response) => {
 
 router.post(
   '/search',
+  aiRateLimiter,
   validateRequest({ body: aiSearchSchema }),
   asyncHandler(async (req: Request, res: Response) => {
     const body = req.body as z.infer<typeof aiSearchSchema>;

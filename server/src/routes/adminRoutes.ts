@@ -4,9 +4,11 @@ import {
   adminListProperties,
   adminListReports,
   adminListUsers,
+  adminListVerifications,
   adminModerateProperty,
   adminOverview,
   adminResolveReport,
+  adminReviewVerification,
   adminUpdateAppointment,
   adminUpdateUser,
 } from '../controllers/adminController.js';
@@ -25,5 +27,7 @@ router.get('/appointments', adminListAppointments);
 router.patch('/appointments/:id', adminUpdateAppointment);
 router.get('/reports', adminListReports);
 router.patch('/reports/:id', adminResolveReport);
+router.get('/verifications', adminListVerifications);
+router.patch('/verifications/:propertyId', adminReviewVerification);
 
 export default router;

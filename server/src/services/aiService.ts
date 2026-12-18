@@ -352,7 +352,8 @@ export async function runAiPropertyDiscovery(params: {
   if (intent.purpose) dbQuery.purpose = intent.purpose;
   if (intent.propertyType) dbQuery.propertyType = intent.propertyType;
   if (intent.city) {
-    dbQuery['location.city'] = new RegExp(intent.city, 'i');
+    const escapedCity = intent.city.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    dbQuery['location.city'] = new RegExp(escapedCity, 'i');
   }
   if (intent.bhk !== undefined) {
     dbQuery['specs.bhk'] = intent.bhk;

@@ -11,7 +11,7 @@ import {
   ShieldCheck,
   Sparkles,
 } from 'lucide-react';
-import { propertiesApi, publicApi } from '../api/marketplaceApi';
+import { favoritesApi, propertiesApi, publicApi } from '../api/marketplaceApi';
 import { getApiErrorMessage } from '../api/client';
 import { PropertyCard } from '../components/property/PropertyCard';
 import { Button } from '../components/ui/Button';
@@ -73,6 +73,7 @@ export function HomePage() {
     Array<{ city: string; listingsCount: number; avgPrice: number }>
   >([]);
   const [loadingFeed, setLoadingFeed] = useState(true);
+  const [savedIds, setSavedIds] = useState<Set<string>>(new Set());
   const [newsletterEmail, setNewsletterEmail] = useState('');
   const [subscribing, setSubscribing] = useState(false);
 
@@ -94,6 +95,35 @@ export function HomePage() {
       active = false;
     };
   }, []);
+
+  useEffect(() => {
+    if (!isAuthenticated) {
+      setSavedIds(new Set());
+      return;
+    }
+    favoritesApi
+      .getIds()
+      .then((ids) => setSavedIds(new Set(ids)))
+      .catch(() => undefined);
+  }, [isAuthenticated]);
+
+  const handleToggleSave = async (propertyId: string) => {
+    if (!isAuthenticated) {
+      showToast('Please sign in to save properties.', 'info');
+      return;
+    }
+    try {
+      const saved = await favoritesApi.toggle(propertyId);
+      setSavedIds((prev) => {
+        const next = new Set(prev);
+        if (saved) next.add(propertyId);
+        else next.delete(propertyId);
+        return next;
+      });
+    } catch (error) {
+      showToast(getApiErrorMessage(error), 'error');
+    }
+  };
 
   const handleSearch = (e: React.FormEvent) => {
     e.preventDefault();
@@ -286,7 +316,12 @@ export function HomePage() {
         ) : (
           <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
             {featured.slice(0, 6).map((property) => (
-              <PropertyCard key={property._id} property={property} />
+              <PropertyCard
+                key={property._id}
+                property={property}
+                isSaved={savedIds.has(property._id)}
+                onToggleSave={handleToggleSave}
+              />
             ))}
           </div>
         )}
@@ -295,44 +330,48 @@ export function HomePage() {
       {/* Popular Locations in India */}
       <section className="border-y border-sand bg-surface py-14">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="mb-8">
-            <p className="text-xs font-semibold uppercase tracking-[0.18em] text-forest">
-              Across India
-            </p>
-            <h2 className="mt-1 font-serif text-3xl font-semibold text-ink">
-              Popular Locations
-            </h2>
+          <div className="mb-8 flex flex-wrap items-end justify-between gap-4">
+            <div>
+              <p className="text-xs font-semibold uppercase tracking-[0.18em] text-forest">
+                Across India
+              </p>
+              <h2 className="mt-1 font-serif text-3xl font-semibold text-ink">
+                Popular Locations
+              </h2>
+            </div>
+            <Link
+              to="/price-intelligence"
+              className="text-sm font-semibold text-terracotta hover:underline"
+            >
+              View Price Intelligence &amp; EMI Tools &rarr;
+            </Link>
           </div>
 
-          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-            {(popularCities.length > 0
-              ? popularCities
-              : [
-                  { city: 'Mumbai', listingsCount: 2, avgPrice: 36500000 },
-                  { city: 'Thane', listingsCount: 1, avgPrice: 9400000 },
-                  { city: 'Bengaluru', listingsCount: 1, avgPrice: 56000000 },
-                  { city: 'Pune', listingsCount: 1, avgPrice: 78000 },
-                  { city: 'Delhi', listingsCount: 1, avgPrice: 42000000 },
-                  { city: 'Hyderabad', listingsCount: 1, avgPrice: 38400000 },
-                ]
-            ).map((loc) => (
-              <Link
-                key={loc.city}
-                to={`/explore?city=${encodeURIComponent(loc.city)}`}
-                className="group flex items-center justify-between rounded-2xl border border-sand bg-canvas p-5 transition-colors hover:border-terracotta"
-              >
-                <div>
-                  <h3 className="font-serif text-xl font-semibold text-ink group-hover:text-terracotta">
-                    {loc.city}
-                  </h3>
-                  <p className="mt-1 text-xs text-muted">
-                    {loc.listingsCount} active {loc.listingsCount === 1 ? 'listing' : 'listings'} &bull; Avg. {formatINR(loc.avgPrice)}
-                  </p>
-                </div>
-                <ArrowRight className="h-4 w-4 text-muted transition-transform group-hover:translate-x-1 group-hover:text-terracotta" />
-              </Link>
-            ))}
-          </div>
+          {popularCities.length === 0 ? (
+            <div className="rounded-2xl border border-sand bg-canvas p-8 text-center text-sm text-muted">
+              City coverage metrics will appear automatically as active listings are published.
+            </div>
+          ) : (
+            <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+              {popularCities.map((loc) => (
+                <Link
+                  key={loc.city}
+                  to={`/explore?city=${encodeURIComponent(loc.city)}`}
+                  className="group flex items-center justify-between rounded-2xl border border-sand bg-canvas p-5 transition-colors hover:border-terracotta"
+                >
+                  <div>
+                    <h3 className="font-serif text-xl font-semibold text-ink group-hover:text-terracotta">
+                      {loc.city}
+                    </h3>
+                    <p className="mt-1 text-xs text-muted">
+                      {loc.listingsCount} active {loc.listingsCount === 1 ? 'listing' : 'listings'} &bull; Avg. {formatINR(loc.avgPrice)}
+                    </p>
+                  </div>
+                  <ArrowRight className="h-4 w-4 text-muted transition-transform group-hover:translate-x-1 group-hover:text-terracotta" />
+                </Link>
+              ))}
+            </div>
+          )}
         </div>
       </section>
 
@@ -357,7 +396,12 @@ export function HomePage() {
           </div>
           <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
             {recent.slice(0, 3).map((property) => (
-              <PropertyCard key={property._id} property={property} />
+              <PropertyCard
+                key={property._id}
+                property={property}
+                isSaved={savedIds.has(property._id)}
+                onToggleSave={handleToggleSave}
+              />
             ))}
           </div>
         </section>

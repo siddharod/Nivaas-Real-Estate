@@ -6,6 +6,14 @@ export interface IAvatar {
   fileId: string;
 }
 
+export interface INotificationPreferences {
+  emailAlerts: boolean;
+  appointmentUpdates: boolean;
+  messageAlerts: boolean;
+  verificationUpdates: boolean;
+  savedSearchAlerts: boolean;
+}
+
 export interface IUser extends Document {
   _id: mongoose.Types.ObjectId;
   name: string;
@@ -20,6 +28,7 @@ export interface IUser extends Document {
   city?: string;
   isVerified: boolean;
   isActive: boolean;
+  notificationPreferences: INotificationPreferences;
   resetPasswordTokenHash?: string;
   resetPasswordExpires?: Date;
   lastLoginAt?: Date;
@@ -101,6 +110,13 @@ const userSchema = new Schema<IUser>(
       default: true,
       index: true,
     },
+    notificationPreferences: {
+      emailAlerts: { type: Boolean, default: true },
+      appointmentUpdates: { type: Boolean, default: true },
+      messageAlerts: { type: Boolean, default: true },
+      verificationUpdates: { type: Boolean, default: true },
+      savedSearchAlerts: { type: Boolean, default: true },
+    },
     resetPasswordTokenHash: {
       type: String,
       select: false,
@@ -132,6 +148,13 @@ userSchema.methods.toPublicJSON = function toPublicJSON(this: IUser) {
     city: this.city ?? '',
     isVerified: this.isVerified,
     isActive: this.isActive,
+    notificationPreferences: this.notificationPreferences ?? {
+      emailAlerts: true,
+      appointmentUpdates: true,
+      messageAlerts: true,
+      verificationUpdates: true,
+      savedSearchAlerts: true,
+    },
     lastLoginAt: this.lastLoginAt ?? null,
     createdAt: this.createdAt,
     updatedAt: this.updatedAt,

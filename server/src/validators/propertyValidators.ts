@@ -86,6 +86,11 @@ export const propertyQuerySchema = z.object({
   furnishing: z.enum(['unfurnished', 'semi-furnished', 'fully-furnished']).optional(),
   amenities: z.string().trim().optional(), // comma-separated
   possessionStatus: z.enum(['ready_to_move', 'under_construction']).optional(),
+  verifiedOnly: z.enum(['true', 'false']).optional(),
+  neLat: z.coerce.number().min(-90).max(90).optional(),
+  neLng: z.coerce.number().min(-180).max(180).optional(),
+  swLat: z.coerce.number().min(-90).max(90).optional(),
+  swLng: z.coerce.number().min(-180).max(180).optional(),
   sort: z
     .enum(['recent', 'price_asc', 'price_desc', 'relevance', 'area_desc'])
     .default('recent'),

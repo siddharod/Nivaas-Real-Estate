@@ -12,6 +12,10 @@ import {
   updateUserAdmin,
 } from '../services/adminService.js';
 import { changeAppointmentStatus } from '../services/appointmentService.js';
+import {
+  listAdminVerificationQueue,
+  reviewPropertyVerification,
+} from '../services/verificationService.js';
 import { sendSuccess } from '../utils/apiResponse.js';
 import { asyncHandler } from '../utils/asyncHandler.js';
 
@@ -102,5 +106,36 @@ export const adminResolveReport = asyncHandler(
     const body = resolveReportSchema.parse(req.body);
     const report = await resolveReportAdmin(String(req.params.id), req.user!._id.toString(), body);
     sendSuccess(res, { report }, { message: 'Report status updated.' });
+  }
+);
+
+export const adminListVerifications = asyncHandler(async (req: Request, res: Response) => {
+  const query = paginationQuerySchema.parse(req.query);
+  const { properties, meta } = await listAdminVerificationQueue({
+    status: query.status,
+    page: query.page,
+    limit: query.limit,
+  });
+  sendSuccess(res, { properties }, { meta });
+});
+
+export const adminReviewVerification = asyncHandler(
+  async (req: AuthenticatedRequest, res: Response) => {
+    const body = z
+      .object({
+        decision: z.enum(['verified', 'rejected']),
+        rejectionReason: z.string().trim().max(500).optional(),
+      })
+      .parse(req.body);
+    const property = await reviewPropertyVerification(
+      String(req.params.propertyId),
+      req.user!,
+      body
+    );
+    sendSuccess(
+      res,
+      { property },
+      { message: `Property verification ${body.decision}.` }
+    );
   }
 );

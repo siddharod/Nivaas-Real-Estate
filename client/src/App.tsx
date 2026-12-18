@@ -4,6 +4,7 @@ import { MainLayout } from './components/layout/MainLayout';
 import { Skeleton } from './components/ui/Skeleton';
 import { AuthProvider } from './context/AuthContext';
 import { CompareProvider } from './context/CompareContext';
+import { SocketProvider } from './context/SocketContext';
 import { ThemeProvider } from './context/ThemeContext';
 import { ToastProvider } from './context/ToastContext';
 import { ProtectedRoute } from './routes/ProtectedRoute';
@@ -17,6 +18,11 @@ const PropertyDetailsPage = lazy(() =>
 );
 const ComparePropertiesPage = lazy(() =>
   import('./pages/ComparePropertiesPage').then((m) => ({ default: m.ComparePropertiesPage }))
+);
+const PriceIntelligencePage = lazy(() =>
+  import('./pages/PriceIntelligencePage').then((m) => ({
+    default: m.PriceIntelligencePage,
+  }))
 );
 const AboutPage = lazy(() => import('./pages/AboutPage').then((m) => ({ default: m.AboutPage })));
 const ContactPage = lazy(() =>
@@ -57,6 +63,15 @@ const EditPropertyPage = lazy(() =>
 const ProfileSettingsPage = lazy(() =>
   import('./pages/ProfileSettingsPage').then((m) => ({ default: m.ProfileSettingsPage }))
 );
+const MessagesPage = lazy(() =>
+  import('./pages/MessagesPage').then((m) => ({ default: m.MessagesPage }))
+);
+const NotificationsPage = lazy(() =>
+  import('./pages/NotificationsPage').then((m) => ({ default: m.NotificationsPage }))
+);
+const SavedSearchesPage = lazy(() =>
+  import('./pages/SavedSearchesPage').then((m) => ({ default: m.SavedSearchesPage }))
+);
 
 const AdminDashboardPage = lazy(() =>
   import('./pages/admin/AdminDashboardPage').then((m) => ({ default: m.AdminDashboardPage }))
@@ -74,6 +89,11 @@ const AdminAppointmentsPage = lazy(() =>
 );
 const AdminReportsPage = lazy(() =>
   import('./pages/admin/AdminReportsPage').then((m) => ({ default: m.AdminReportsPage }))
+);
+const AdminVerificationsPage = lazy(() =>
+  import('./pages/admin/AdminVerificationsPage').then((m) => ({
+    default: m.AdminVerificationsPage,
+  }))
 );
 
 const AIPropertyHubPage = lazy(() =>
@@ -94,16 +114,18 @@ export function App() {
     <ThemeProvider>
       <ToastProvider>
         <AuthProvider>
-          <CompareProvider>
-            <BrowserRouter>
-              <MainLayout>
-                <Suspense fallback={<RouteFallback />}>
-                  <Routes>
-                    {/* Public */}
-                    <Route path="/" element={<HomePage />} />
-                    <Route path="/explore" element={<ExplorePropertiesPage />} />
-                    <Route path="/properties/:id" element={<PropertyDetailsPage />} />
-                    <Route path="/compare" element={<ComparePropertiesPage />} />
+          <SocketProvider>
+            <CompareProvider>
+              <BrowserRouter>
+                <MainLayout>
+                  <Suspense fallback={<RouteFallback />}>
+                    <Routes>
+                      {/* Public */}
+                      <Route path="/" element={<HomePage />} />
+                      <Route path="/explore" element={<ExplorePropertiesPage />} />
+                      <Route path="/properties/:id" element={<PropertyDetailsPage />} />
+                      <Route path="/compare" element={<ComparePropertiesPage />} />
+                      <Route path="/price-intelligence" element={<PriceIntelligencePage />} />
                     <Route path="/about" element={<AboutPage />} />
                     <Route path="/contact" element={<ContactPage />} />
                     <Route path="/login" element={<LoginPage />} />
@@ -176,6 +198,30 @@ export function App() {
                         </ProtectedRoute>
                       }
                     />
+                    <Route
+                      path="/messages"
+                      element={
+                        <ProtectedRoute>
+                          <MessagesPage />
+                        </ProtectedRoute>
+                      }
+                    />
+                    <Route
+                      path="/notifications"
+                      element={
+                        <ProtectedRoute>
+                          <NotificationsPage />
+                        </ProtectedRoute>
+                      }
+                    />
+                    <Route
+                      path="/saved-searches"
+                      element={
+                        <ProtectedRoute>
+                          <SavedSearchesPage />
+                        </ProtectedRoute>
+                      }
+                    />
 
                     {/* Admin */}
                     <Route
@@ -218,6 +264,14 @@ export function App() {
                         </ProtectedRoute>
                       }
                     />
+                    <Route
+                      path="/admin/verifications"
+                      element={
+                        <ProtectedRoute allowedRoles={['admin']}>
+                          <AdminVerificationsPage />
+                        </ProtectedRoute>
+                      }
+                    />
 
                     {/* Optional AI Hub */}
                     <Route path="/ai-hub" element={<AIPropertyHubPage />} />
@@ -228,6 +282,7 @@ export function App() {
               </MainLayout>
             </BrowserRouter>
           </CompareProvider>
+          </SocketProvider>
         </AuthProvider>
       </ToastProvider>
     </ThemeProvider>

@@ -5,6 +5,14 @@ export interface UserAvatar {
   fileId: string;
 }
 
+export interface NotificationPreferences {
+  emailAlerts: boolean;
+  appointmentUpdates: boolean;
+  messageAlerts: boolean;
+  verificationUpdates: boolean;
+  savedSearchAlerts: boolean;
+}
+
 export interface User {
   id: string;
   name: string;
@@ -18,6 +26,7 @@ export interface User {
   city: string;
   isVerified: boolean;
   isActive: boolean;
+  notificationPreferences?: NotificationPreferences;
   lastLoginAt: string | null;
   createdAt: string;
   updatedAt: string;

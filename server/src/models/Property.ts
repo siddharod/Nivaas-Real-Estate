@@ -12,6 +12,38 @@ export type PropertyStatus =
   | 'rented'
   | 'archived';
 
+export type PropertyVerificationStatus =
+  | 'unverified'
+  | 'pending'
+  | 'verified'
+  | 'rejected';
+
+export interface IVerificationDocument {
+  name: string;
+  url: string;
+  fileId: string;
+  mimeType: string;
+}
+
+export interface IVerificationHistoryEntry {
+  status: PropertyVerificationStatus;
+  reviewedBy?: mongoose.Types.ObjectId;
+  notes?: string;
+  at: Date;
+}
+
+export interface INivaasVerification {
+  status: PropertyVerificationStatus;
+  ownershipType?: 'owner' | 'authorized_agent' | 'builder';
+  submittedNotes?: string;
+  submittedAt?: Date;
+  reviewedAt?: Date;
+  reviewedBy?: mongoose.Types.ObjectId;
+  rejectionReason?: string;
+  documents: IVerificationDocument[];
+  history: IVerificationHistoryEntry[];
+}
+
 export interface IPropertyImage {
   url: string;
   fileId: string;
@@ -61,6 +93,7 @@ export interface IProperty extends Document {
   isFeatured: boolean;
   viewsCount: number;
   moderationNotes?: string;
+  nivaasVerification: INivaasVerification;
   createdAt: Date;
   updatedAt: Date;
 }
@@ -212,6 +245,55 @@ const propertySchema = new Schema<IProperty>(
       type: String,
       trim: true,
     },
+    nivaasVerification: {
+      status: {
+        type: String,
+        enum: ['unverified', 'pending', 'verified', 'rejected'],
+        default: 'unverified',
+        index: true,
+      },
+      ownershipType: {
+        type: String,
+        enum: ['owner', 'authorized_agent', 'builder'],
+      },
+      submittedNotes: { type: String, trim: true, maxlength: 500 },
+      submittedAt: { type: Date },
+      reviewedAt: { type: Date },
+      reviewedBy: { type: Schema.Types.ObjectId, ref: 'User' },
+      rejectionReason: { type: String, trim: true, maxlength: 500 },
+      documents: {
+        type: [
+          new Schema<IVerificationDocument>(
+            {
+              name: { type: String, required: true },
+              url: { type: String, required: true },
+              fileId: { type: String, required: true },
+              mimeType: { type: String, required: true },
+            },
+            { _id: false }
+          ),
+        ],
+        default: [],
+      },
+      history: {
+        type: [
+          new Schema<IVerificationHistoryEntry>(
+            {
+              status: {
+                type: String,
+                enum: ['unverified', 'pending', 'verified', 'rejected'],
+                required: true,
+              },
+              reviewedBy: { type: Schema.Types.ObjectId, ref: 'User' },
+              notes: { type: String, trim: true },
+              at: { type: Date, default: Date.now },
+            },
+            { _id: false }
+          ),
+        ],
+        default: [],
+      },
+    },
   },
   {
     timestamps: true,
@@ -226,7 +308,10 @@ propertySchema.pre('save', function computePricePerSqFt(next) {
 });
 
 propertySchema.index({ status: 1, purpose: 1, 'location.city': 1, price: 1 });
+propertySchema.index({ status: 1, 'location.city': 1, 'location.locality': 1, propertyType: 1 });
 propertySchema.index({ status: 1, propertyType: 1, 'specs.bhk': 1, possessionStatus: 1 });
+propertySchema.index({ 'nivaasVerification.status': 1, createdAt: -1 });
+propertySchema.index({ createdAt: -1 });
 propertySchema.index({ 'location.coordinates': '2dsphere' });
 propertySchema.index({
   title: 'text',

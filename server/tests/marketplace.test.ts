@@ -110,7 +110,7 @@ describe('Stages 2–5 — Properties, Search, Appointments, Favorites, Compare,
       )
       .field('specs', JSON.stringify(samplePropertyPayload().specs))
       .field('amenities', JSON.stringify(['Parking', 'Gym']))
-      .attach('images', Buffer.from('fake-image-bytes'), {
+      .attach('images', Buffer.from([0xff, 0xd8, 0xff, 0xe0, 0x00, 0x10]), {
         filename: 'living-room.jpg',
         contentType: 'image/jpeg',
       });
