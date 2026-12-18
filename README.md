@@ -1,352 +1,234 @@
-# 🏡 Nivaas — Real Estate Marketplace
+# Nivaas — Real Estate Marketplace
 
-### Discover Properties. Make Informed Decisions. Find Your Nivaas.
+**A Full-Stack Indian Real Estate Platform Built with React, TypeScript, Node.js and MongoDB.**
 
-Nivaas is a full-stack Indian real estate marketplace designed to connect property buyers, sellers, owners and real estate agents through a unified digital platform.
+Nivaas is a modern real estate marketplace that connects property buyers, sellers and agents through a unified platform. It simplifies property discovery, listing management and property viewing appointments through an intuitive interface, secure authentication and scalable backend architecture.
 
-Built with **React, TypeScript, Node.js, Express and MongoDB**, Nivaas brings together property discovery, advanced search, listing management, appointment scheduling, interactive maps, role-based dashboards and intelligent property insights.
-
-The platform aims to simplify the property discovery journey through a secure, responsive and data-driven experience.
+The platform combines advanced property search, interactive maps, role-based dashboards, property comparison and AI-powered discovery capabilities to create a comprehensive real estate experience.
 
 <p align="center">
   <a href="https://github.com/siddharod/Nivaas-Real-Estate">
-    <img src="https://img.shields.io/badge/GitHub-Repository-181717?style=for-the-badge&logo=github" alt="GitHub Repository"/>
+    <img src="https://img.shields.io/badge/Repository-Nivaas-181717?style=flat-square&logo=github" alt="GitHub Repository"/>
   </a>
-  <img src="https://img.shields.io/badge/React-19-61DAFB?style=for-the-badge&logo=react&logoColor=black" alt="React"/>
-  <img src="https://img.shields.io/badge/TypeScript-Strict-3178C6?style=for-the-badge&logo=typescript&logoColor=white" alt="TypeScript"/>
-  <img src="https://img.shields.io/badge/Node.js-Backend-339933?style=for-the-badge&logo=nodedotjs&logoColor=white" alt="Node.js"/>
-  <img src="https://img.shields.io/badge/MongoDB-Database-47A248?style=for-the-badge&logo=mongodb&logoColor=white" alt="MongoDB"/>
+  <img src="https://img.shields.io/badge/React-19-61DAFB?style=flat-square&logo=react&logoColor=black" alt="React"/>
+  <img src="https://img.shields.io/badge/TypeScript-Strict-3178C6?style=flat-square&logo=typescript&logoColor=white" alt="TypeScript"/>
+  <img src="https://img.shields.io/badge/Node.js-Backend-339933?style=flat-square&logo=nodedotjs&logoColor=white" alt="Node.js"/>
+  <img src="https://img.shields.io/badge/MongoDB-Database-47A248?style=flat-square&logo=mongodb&logoColor=white" alt="MongoDB"/>
+</p>
+
+<p align="center">
+  <a href="#features">Features</a> •
+  <a href="#technology-stack">Tech Stack</a> •
+  <a href="#architecture">Architecture</a> •
+  <a href="#installation">Installation</a> •
+  <a href="#api-overview">API</a> •
+  <a href="#roadmap">Roadmap</a>
 </p>
 
 ---
 
-## 📸 Platform Preview
+## Overview
 
-> Add actual application screenshots here after completing the UI improvements.
+Finding the right property requires more than browsing listings. Buyers need accurate property information, location insights, price comparisons and convenient communication with sellers.
+
+Nivaas brings these capabilities together in one platform.
+
+The application follows a decoupled client-server architecture, using React and TypeScript for the frontend, Express and Node.js for backend services, and MongoDB for persistent data storage.
+
+### Key Highlights
+
+- Full-stack real estate marketplace.
+- Separate buyer, seller, agent and administrator experiences.
+- Advanced property discovery and filtering.
+- Secure authentication and role-based authorization.
+- Cloud-based property image management.
+- Property viewing appointment management.
+- Interactive maps using Leaflet and OpenStreetMap.
+- Favorites, recently viewed properties and comparison.
+- Optional AI-powered property discovery.
+- Modular and maintainable application architecture.
+
+---
+
+## Screenshots
+
+*Application screenshots will be added here.*
 
 | Homepage | Property Discovery |
-|---|---|
-| Add homepage screenshot | Add property listing screenshot |
+|:---:|:---:|
+| ![Homepage](docs/screenshots/homepage.png) | ![Property Discovery](docs/screenshots/property-discovery.png) |
 
 | Property Details | User Dashboard |
-|---|---|
-| Add property details screenshot | Add dashboard screenshot |
+|:---:|:---:|
+| ![Property Details](docs/screenshots/property-details.png) | ![Dashboard](docs/screenshots/dashboard.png) |
 
 | Admin Dashboard | AI Property Hub |
-|---|---|
-| Add admin screenshot | Add AI Hub screenshot |
-
-**Live Demo:** [Coming Soon]
-
-**GitHub Repository:** [Nivaas-Real-Estate](https://github.com/siddharod/Nivaas-Real-Estate)
+|:---:|:---:|
+| ![Admin Dashboard](docs/screenshots/admin-dashboard.png) | ![AI Property Hub](docs/screenshots/ai-property-hub.png) |
 
 ---
 
-## 📑 Table of Contents
+## Features
 
-- [Overview](#-overview)
-- [Core Features](#-core-features)
-- [Advanced Features](#-advanced-platform-capabilities)
-- [User Roles](#-user-roles)
-- [Technology Stack](#️-technology-stack)
-- [System Architecture](#️-system-architecture)
-- [Project Structure](#-project-structure)
-- [Database Design](#️-database-design)
-- [API Architecture](#-api-architecture)
-- [Getting Started](#-getting-started)
-- [Environment Configuration](#-environment-configuration)
-- [Running the Application](#-running-the-application)
-- [Demo Accounts](#-demo-accounts)
-- [Security](#-security)
-- [Testing](#-testing)
-- [Deployment](#-deployment)
-- [Roadmap](#-roadmap)
-- [Contributing](#-contributing)
-- [Author](#-author)
-
----
-
-## 🌟 Overview
-
-Finding the right property involves more than browsing listings. Buyers need reliable property information, location insights, price comparisons and convenient ways to communicate with sellers.
-
-Nivaas addresses these requirements through a centralized real estate marketplace.
-
-The application follows a decoupled client-server architecture, with a React frontend communicating with a RESTful Express backend and MongoDB database.
-
-### What makes Nivaas different?
-
-- **Complete marketplace experience:** Separate workflows for buyers, sellers, agents and administrators.
-- **Intelligent property discovery:** Advanced search, filters and property recommendations.
-- **Location intelligence:** Interactive maps and geographical property exploration.
-- **Data-driven decisions:** Property price insights and financial calculations.
-- **Secure operations:** Authentication, authorization, ownership checks and input validation.
-- **Scalable architecture:** Modular frontend, backend services and database models.
-
----
-
-## ✨ Core Features
-
-### 1. 🔐 Authentication & User Management
+### 1. Authentication and User Management
 
 - User registration and login.
-- Secure password hashing using bcrypt.
 - JWT-based authentication.
-- HTTP-only cookie-based token storage.
+- Secure password hashing using bcrypt.
+- HTTP-only cookie-based authentication.
 - Password reset through email.
-- Protected routes.
+- Protected application routes.
 - Role-based access control.
 - User profile management.
-- Session and authentication handling.
 
-### 2. 🏠 Property Discovery & Listings
+### 2. Property Management
 
-- Browse residential and commercial properties.
-- Detailed property information.
-- Property image galleries.
-- Property categories and amenities.
-- Location-based discovery.
-- Property status management.
-- Property listing creation.
-- Edit and delete property listings.
-- Listing ownership validation.
+- Create, view, update and delete property listings.
+- Support for residential and commercial properties.
+- Detailed property information and specifications.
+- Multiple property image uploads.
+- Cloud-based image storage using ImageKit.
+- Property ownership validation.
+- Property listing status management.
 - RERA-related property information.
 
-### 3. 🔎 Advanced Search & Filtering
+### 3. Property Discovery and Search
 
-- Search properties by location.
-- Filter by minimum and maximum price.
-- Filter by property type.
-- Filter by listing category.
-- Filter using available property attributes.
-- Sort property results.
-- Backend-driven search and filtering.
-- Pagination for property listings.
+- Browse available property listings.
+- Search by location.
+- Filter by property type and price range.
+- Advanced backend-driven filtering.
+- Property sorting and pagination.
+- Detailed property pages.
+- Property image galleries.
 
-### 4. ☁️ Cloud Image Management
-
-- Image uploads through Multer.
-- Cloud-based image storage using ImageKit.
-- Multiple property images.
-- Optimized image delivery.
-- Secure upload handling.
-- Image validation and error handling.
-
-### 5. 📅 Property Viewing Appointments
+### 4. Property Viewing Appointments
 
 - Schedule property visits.
-- Select available appointment slots.
+- Manage appointment requests.
 - View appointment history.
-- Manage booking status.
-- Buyer and seller appointment workflows.
-- Appointment confirmation and cancellation.
-- Conflict prevention for overlapping bookings.
+- Appointment status management.
+- Booking conflict prevention.
 - Email notifications for appointment events.
 
-### 6. ❤️ Favorites & Recently Viewed
+### 5. Buyer and Seller Dashboards
 
-- Save favorite properties.
-- Remove properties from favorites.
-- Access saved properties from the dashboard.
-- Track recently viewed properties.
-- Quickly revisit previously explored listings.
-
-### 7. ⚖️ Property Comparison
-
-- Compare multiple properties.
-- Compare property prices.
-- Compare locations and specifications.
-- Compare amenities and features.
-- View important property information together.
-- Support comparison of up to three properties.
-
-### 8. 🗺️ Interactive Maps
-
-- Leaflet-based interactive maps.
-- OpenStreetMap integration.
-- Property location visualization.
-- Location-based exploration.
-- Map-based property discovery.
-
-### 9. 📊 Role-Based Dashboards
-
-**Buyer Dashboard**
+**Buyer**
 - Manage favorite properties.
-- View recently viewed properties.
-- Track scheduled appointments.
-- Manage personal information.
-- Access property comparisons.
+- View recently visited properties.
+- Track property viewing appointments.
+- Compare shortlisted properties.
+- Manage account information.
 
-**Seller Dashboard**
-- Manage property listings.
-- Create and update properties.
+**Seller**
+- Create and manage listings.
+- Update property information.
 - Manage property images.
-- View appointment requests.
-- Track listing status.
+- Handle viewing requests.
+- Monitor listing activity.
 
-**Agent Dashboard**
-- Manage assigned or owned listings according to permissions.
-- Manage property enquiries.
-- Track viewing appointments.
+**Agent**
+- Manage property listings.
+- Handle buyer enquiries.
+- Manage viewing appointments.
 - Access relevant listing information.
 
-**Admin Dashboard**
-- Manage users.
+**Administrator**
+- Manage platform users.
 - Manage property listings.
-- Review reports.
-- Monitor platform activity.
-- Manage administrative operations.
+- Review reported content.
+- Access administrative operations.
 
-### 10. 🤖 AI Property Hub
+### 6. Favorites and Property Comparison
 
-An optional AI-powered property discovery module designed to make property search more intuitive.
+- Save and remove favorite properties.
+- Maintain recently viewed property history.
+- Compare up to three properties.
+- Compare prices, specifications, locations and amenities.
+- Access shortlisted properties from the user dashboard.
 
-Planned capabilities and integrations include:
+### 7. Interactive Maps
+
+- Leaflet-based map integration.
+- OpenStreetMap support.
+- Property location visualization.
+- Location-oriented property exploration.
+
+### 8. AI Property Hub
+
+An optional AI-powered module designed to improve property discovery.
+
+Planned and configurable capabilities include:
 
 - Natural-language property search.
 - AI-powered property matching.
-- Property ranking and recommendations.
+- Property recommendations.
 - Budget-aware discovery.
 - AI-generated property insights.
-- External property research using Firecrawl.
-- AI processing through Gemini.
+- Gemini API integration.
+- Firecrawl integration for external research.
 
-AI features are configurable and can be disabled independently of the core marketplace.
-
----
-
-## 🚀 Advanced Platform Capabilities
-
-The following features form the advanced Nivaas development roadmap. Mark each feature as available only after its implementation and testing are complete.
-
-### 1. 📈 Property Price Intelligence
-
-- Average property price by locality.
-- Average price per square foot.
-- Locality-wise price comparison.
-- Property price trend visualizations.
-- Residential and commercial comparisons.
-- Budget-based analysis.
-- Interactive charts using Recharts.
-- Data coverage and sample-size indicators.
-
-### 2. 📍 Advanced Map-Based Discovery
-
-- Map and listing split-screen interface.
-- Price-based map markers.
-- Search within visible map boundaries.
-- Nearby schools and hospitals.
-- Nearby transport facilities.
-- Location-based filtering.
-- Interactive property previews.
-
-### 3. 🏦 Home Loan EMI Calculator
-
-- Property price input.
-- Down payment calculation.
-- Loan amount.
-- Interest rate.
-- Loan tenure.
-- Monthly EMI calculation.
-- Total interest payable.
-- Total repayment amount.
-- Principal versus interest visualization.
-
-### 4. 💬 Real-Time Buyer–Seller Messaging
-
-- One-to-one messaging.
-- Property-specific conversations.
-- Real-time communication using Socket.io.
-- Persistent message history.
-- Read status.
-- Unread message indicators.
-- Conversation management.
-- Authenticated socket connections.
-
-### 5. 🛡️ Property Verification System
-
-- Property verification requests.
-- Supporting document uploads.
-- Admin review workflow.
-- Approval and rejection process.
-- Verification status tracking.
-- Verified property badges.
-- Verification history.
-
-Nivaas internal verification is distinct from official government or RERA certification.
-
-### 6. 🔔 Saved Searches & Smart Alerts
-
-- Save customized property searches.
-- Manage saved filters.
-- Receive alerts for matching properties.
-- Email notifications.
-- Notification preferences.
-- Duplicate notification prevention.
-
-### 7. 🔔 Centralized Notification Center
-
-- Appointment notifications.
-- New message notifications.
-- Property verification updates.
-- Matching property alerts.
-- Favorite property updates.
-- Read and unread states.
-- Notification history.
-- Notification preferences.
+AI functionality is configurable independently of the core marketplace.
 
 ---
 
-## 👥 User Roles
+## Advanced Platform Roadmap
 
-| Role | Responsibilities |
+The following enhancements are planned to extend Nivaas beyond traditional property listing functionality.
+
+| Feature | Description |
 |---|---|
-| Buyer | Discover, compare and save properties; schedule visits |
-| Seller | Create and manage property listings; handle appointments |
-| Agent | Manage property listings and buyer interactions |
-| Admin | Manage users, listings, reports and platform operations |
+| Property Price Intelligence | Locality-wise price analysis, price-per-square-foot insights and historical trends based on available data. |
+| Advanced Map Discovery | Map and listing split view, price markers, boundary-based search and nearby amenities. |
+| Home Loan EMI Calculator | Calculate monthly EMI, total interest and repayment estimates. |
+| Real-Time Messaging | Buyer-seller communication using Socket.io with persistent conversations. |
+| Property Verification | Document submission, administrator review and internal verification badges. |
+| Saved Searches | Save search filters and receive alerts for matching properties. |
+| Notification Center | Centralized appointment, messaging and listing notifications. |
+| Automated E2E Testing | Complete browser-based testing of important user journeys. |
+| CI/CD Pipeline | Automated validation, testing and production build checks using GitHub Actions. |
 
-Each role is protected by backend authorization and role-specific access controls.
+*Roadmap items should be marked as completed only after implementation and testing.*
 
 ---
 
-## 🛠️ Technology Stack
+## Technology Stack
 
 ### Frontend
 
-| Technology | Purpose |
+| Technology | Usage |
 |---|---|
-| React 19 | Component-based UI |
-| TypeScript | Static typing |
+| React 19 | User interface development |
+| TypeScript | Type safety |
 | Vite | Development and build tooling |
-| Tailwind CSS | Styling and responsive layouts |
-| React Router | Client-side navigation |
-| Axios | HTTP communication |
+| Tailwind CSS | Styling and responsive design |
+| React Router | Client-side routing |
+| Axios | API communication |
 | React Hook Form | Form management |
 | Zod | Schema validation |
 | Lucide React | Icons |
 | Recharts | Data visualization |
 | Leaflet | Interactive maps |
-| OpenStreetMap | Map data |
-| Vitest | Frontend testing |
+| OpenStreetMap | Geographic data |
+| Vitest | Testing |
 | React Testing Library | Component testing |
 
 ### Backend
 
-| Technology | Purpose |
+| Technology | Usage |
 |---|---|
-| Node.js | JavaScript runtime |
-| Express.js | REST API framework |
+| Node.js | Server-side runtime |
+| Express.js | REST API development |
 | TypeScript | Type-safe backend |
-| MongoDB | NoSQL database |
+| MongoDB Atlas | Database |
 | Mongoose | Database modeling |
 | JWT | Authentication |
 | bcrypt | Password hashing |
-| Nodemailer | Transactional email |
-| Multer | File upload handling |
-| ImageKit | Cloud image management |
+| Nodemailer | Email delivery |
+| Multer | File uploads |
+| ImageKit | Cloud image storage |
 | Helmet | HTTP security headers |
-| express-rate-limit | Request rate limiting |
+| express-rate-limit | API rate limiting |
 | Zod | Request validation |
 | Vitest | Backend testing |
 | Supertest | API testing |
@@ -355,77 +237,75 @@ Each role is protected by backend authorization and role-specific access control
 
 | Service | Purpose |
 |---|---|
-| MongoDB Atlas | Cloud database |
-| ImageKit | Property image storage and delivery |
-| Brevo SMTP | Transactional emails |
-| Gemini API | Optional AI functionality |
-| Firecrawl | Optional external property research |
-| OpenStreetMap | Geographic map data |
-| Vercel | Frontend hosting |
-| Render | Backend hosting |
+| MongoDB Atlas | Database hosting |
+| ImageKit | Property image storage |
+| Brevo | Transactional email |
+| Gemini | Optional AI functionality |
+| Firecrawl | Optional external research |
+| OpenStreetMap | Map data |
+| Vercel | Frontend deployment |
+| Render | Backend deployment |
 
 ---
 
-## 🏗️ System Architecture
+## Architecture
 
-Nivaas follows a decoupled three-layer architecture.
+Nivaas uses a decoupled three-layer architecture.
 
 ```mermaid
 flowchart TB
-    U[Users: Buyer / Seller / Agent / Admin]
+    U[Buyers / Sellers / Agents / Admins]
 
-    subgraph Client["Frontend Layer"]
-        R[React 19 + TypeScript]
-        V[Vite + Tailwind CSS]
-        UI[Pages, Components & Dashboards]
+    subgraph Frontend
+        A[React + TypeScript]
+        B[Pages and Components]
+        C[API Services]
+        A --> B --> C
     end
 
-    subgraph Server["Backend Layer"]
-        API[Express REST API]
-        AUTH[JWT Authentication & RBAC]
-        SERVICES[Business Logic & Services]
-        VALIDATION[Zod Validation]
+    subgraph Backend
+        D[Express REST API]
+        E[Authentication and RBAC]
+        F[Controllers]
+        G[Business Logic Services]
+        H[Zod Validation]
+        D --> E
+        E --> H
+        H --> F
+        F --> G
     end
 
-    subgraph Data["Data Layer"]
-        DB[(MongoDB Atlas)]
-        IMG[ImageKit]
-        MAIL[Brevo SMTP]
+    subgraph Data and Integrations
+        I[(MongoDB Atlas)]
+        J[ImageKit]
+        K[Brevo SMTP]
+        L[Gemini / Firecrawl]
+        M[OpenStreetMap]
     end
 
-    AI[Optional AI Services]
-    MAP[Leaflet + OpenStreetMap]
-
-    U --> R
-    R --> V
-    V --> UI
-    UI --> API
-    API --> AUTH
-    AUTH --> VALIDATION
-    VALIDATION --> SERVICES
-    SERVICES --> DB
-    SERVICES --> IMG
-    SERVICES --> MAIL
-    SERVICES --> AI
-    UI --> MAP
+    U --> A
+    C --> D
+    G --> I
+    G --> J
+    G --> K
+    G --> L
+    B --> M
 ```
 
 ### Architecture Principles
 
-- Separation of frontend and backend responsibilities.
-- Modular API architecture.
-- Reusable frontend components.
-- Service-based backend business logic.
+- Separation of frontend and backend.
+- RESTful API communication.
+- Modular and reusable components.
+- Service-oriented backend logic.
 - Centralized validation and error handling.
-- Secure database access.
-- Role-based authorization.
+- Role-based access control.
 - Environment-based configuration.
+- Maintainable TypeScript codebase.
 
 ---
 
-## 📂 Project Structure
-
-The project follows a separate client-server architecture.
+## Project Structure
 
 ```text
 Nivaas-Real-Estate/
@@ -440,8 +320,7 @@ Nivaas-Real-Estate/
 │   │   ├── contexts/
 │   │   ├── services/
 │   │   ├── types/
-│   │   ├── utils/
-│   │   └── ...
+│   │   └── utils/
 │   ├── .env.example
 │   ├── package.json
 │   └── vercel.json
@@ -456,8 +335,7 @@ Nivaas-Real-Estate/
 │   │   ├── services/
 │   │   ├── validators/
 │   │   ├── templates/
-│   │   ├── scripts/
-│   │   └── ...
+│   │   └── scripts/
 │   ├── .env.example
 │   └── package.json
 │
@@ -466,93 +344,66 @@ Nivaas-Real-Estate/
 └── .gitignore
 ```
 
-*Note: This is a conceptual overview. Refer to the actual repository for the complete directory structure.*
+*The structure above is an architectural overview; refer to the repository for the complete implementation.*
 
 ---
 
-## 🗄️ Database Design
+## Database Design
 
-Nivaas uses MongoDB with Mongoose schemas.
+Nivaas uses MongoDB with Mongoose for schema definition and data management.
 
-### Core Models
-
-| Model | Responsibility |
+| Collection / Model | Responsibility |
 |---|---|
 | User | User accounts, profiles and roles |
 | Property | Property listings and specifications |
-| Appointment | Property viewing bookings |
-| Favorite | User-saved properties |
-| RecentlyViewed | Property browsing history |
+| Appointment | Property viewing appointments |
+| Favorite | Saved properties |
+| RecentlyViewed | Browsing history |
 | Report | User-submitted reports |
 | PublicInquiry | Public enquiries |
 
-### Planned Model Extensions
-
-| Model | Responsibility |
-|---|---|
-| Message | Persistent chat messages |
-| Conversation | Buyer-seller conversations |
-| Notification | User notifications |
-| SavedSearch | Saved property filters |
-| Verification | Property verification workflow |
-
-Additional models should be introduced only when the corresponding feature is implemented.
+Additional collections may be introduced as advanced platform features are implemented.
 
 ---
 
-## 🔌 API Architecture
+## API Overview
 
-Nivaas uses a RESTful API structure.
+The backend exposes RESTful API modules organized by resource and functionality.
 
-| API Prefix | Responsibility |
+| Endpoint Prefix | Description |
 |---|---|
-| `/api/auth` | Registration, login and authentication |
-| `/api/users` | User profiles and account operations |
-| `/api/properties` | Property discovery and listing management |
+| `/api/auth` | Authentication and account access |
+| `/api/users` | User profiles and management |
+| `/api/properties` | Property discovery and listing operations |
 | `/api/appointments` | Property viewing appointments |
-| `/api/favorites` | Favorite property management |
+| `/api/favorites` | Favorite property operations |
 | `/api/compare` | Property comparison |
 | `/api/admin` | Administrative operations |
-| `/api/ai` | Optional AI-powered functionality |
+| `/api/ai` | AI-powered functionality |
 | `/api/public` | Public-facing operations |
 
-### API Design Principles
+API requests use JSON, validation middleware and centralized error handling.
 
-- RESTful resource-oriented endpoints.
-- JSON request and response formats.
-- HTTP status codes.
-- Centralized error handling.
-- Request validation using Zod.
-- Authentication middleware.
-- Role-based authorization.
-- Pagination and filtering.
-
-For detailed endpoint documentation, see [API_DOCUMENTATION.md](./API_DOCUMENTATION.md) when available.
+Detailed endpoint documentation can be maintained in `API_DOCUMENTATION.md`.
 
 ---
 
-## 💻 Getting Started
-
-Follow these instructions to run Nivaas locally.
+## Installation
 
 ### Prerequisites
 
-Install the following:
-
-- Node.js (LTS version)
+- Node.js (LTS)
 - npm
 - Git
 - MongoDB Atlas account or local MongoDB instance
-- ImageKit account for image uploads
+- ImageKit account
 - Brevo account for email functionality
 
 ### 1. Clone the Repository
 
 ```bash
 git clone https://github.com/siddharod/Nivaas-Real-Estate.git
-```
 
-```bash
 cd Nivaas-Real-Estate
 ```
 
@@ -568,29 +419,31 @@ npm install
 Open another terminal:
 
 ```bash
-cd Nivaas-Real-Estate/client
+cd client
 npm install
 ```
 
 ### 4. Configure Environment Variables
 
-Create the backend and frontend environment files using the examples provided in their respective directories.
+Create local environment files from the provided examples.
+
+Backend:
 
 ```bash
-# Backend
 cd server
 cp .env.example .env
 ```
 
+Frontend:
+
 ```bash
-# Frontend
 cd client
 cp .env.example .env
 ```
 
-On Windows, you can manually copy `.env.example` and rename the copy to `.env`.
+On Windows, copy the example files manually if `cp` is unavailable.
 
-Add your configuration values before starting the application.
+Add your own credentials and configuration values.
 
 ### 5. Start the Backend
 
@@ -606,27 +459,21 @@ cd client
 npm run dev
 ```
 
-Open the local frontend URL displayed by Vite, normally:
+The frontend normally runs at:
 
-```text
-http://localhost:5173
-```
+`http://localhost:5173`
 
-The backend API normally runs at:
+The backend normally runs at:
 
-```text
-http://localhost:5000
-```
+`http://localhost:5000`
 
-Check the actual port values in your environment configuration.
+Check the configured port if your local setup differs.
 
 ---
 
-## 🔑 Environment Configuration
+## Environment Variables
 
-### Backend Environment Variables
-
-Create `server/.env`.
+### Backend — `server/.env`
 
 ```env
 NODE_ENV=development
@@ -641,24 +488,22 @@ COOKIE_NAME=nivaas_token
 CLIENT_URL=http://localhost:5173
 CORS_ORIGINS=http://localhost:5173
 
-IMAGEKIT_PUBLIC_KEY=your_imagekit_public_key
-IMAGEKIT_PRIVATE_KEY=your_imagekit_private_key
-IMAGEKIT_URL_ENDPOINT=your_imagekit_url_endpoint
+IMAGEKIT_PUBLIC_KEY=your_public_key
+IMAGEKIT_PRIVATE_KEY=your_private_key
+IMAGEKIT_URL_ENDPOINT=your_url_endpoint
 
 SMTP_HOST=smtp-relay.brevo.com
 SMTP_PORT=587
 SMTP_SECURE=false
-SMTP_USER=your_brevo_smtp_login
-SMTP_PASS=your_brevo_smtp_password
+SMTP_USER=your_smtp_login
+SMTP_PASS=your_smtp_password
 EMAIL_FROM=your_verified_sender_email
 
 GEMINI_API_KEY=your_gemini_api_key
 FIRECRAWL_API_KEY=your_firecrawl_api_key
 ```
 
-### Frontend Environment Variables
-
-Create `client/.env`.
+### Frontend — `client/.env`
 
 ```env
 VITE_API_URL=http://localhost:5000/api
@@ -666,64 +511,60 @@ VITE_APP_NAME=Nivaas
 VITE_ENABLE_AI_HUB=false
 ```
 
-### Environment Variable Notes
+### Configuration Notes
 
-- `MONGODB_URI`: MongoDB connection string.
-- `JWT_SECRET`: Strong, randomly generated server-side secret.
-- `JWT_EXPIRES_IN`: Authentication token lifetime.
-- `COOKIE_NAME`: Name of the authentication cookie.
-- `CLIENT_URL`: Frontend origin.
-- `CORS_ORIGINS`: Allowed frontend origins.
-- `IMAGEKIT_*`: ImageKit configuration.
-- `SMTP_*`: Brevo SMTP configuration.
-- `GEMINI_API_KEY`: Optional Gemini integration.
-- `FIRECRAWL_API_KEY`: Optional Firecrawl integration.
-- `VITE_API_URL`: Backend API base URL.
-- `VITE_ENABLE_AI_HUB`: Controls optional frontend AI functionality.
+- MongoDB URI connects the application to the database.
+- JWT secret must be a strong random value and remain server-side.
+- ImageKit credentials enable cloud image uploads.
+- Brevo SMTP credentials enable transactional email.
+- Gemini and Firecrawl credentials are optional AI integrations.
+- Frontend environment variables prefixed with `VITE_` are exposed to the browser.
 
-**Security:** Never expose private API keys, database credentials, JWT secrets or SMTP passwords through frontend environment variables. Never commit `.env` files.
+**Never commit `.env` files or expose private credentials in frontend code.**
 
 ---
 
-## 🧪 Testing
+## Security
 
-Nivaas uses Vitest, React Testing Library and Supertest.
+Security is an important part of the Nivaas architecture.
 
-### Recommended Testing Coverage
+The application uses or is designed to support:
 
-**Authentication**
-- Registration and login.
-- Password hashing.
-- Protected routes.
-- Role-based access.
-- Password reset.
+- bcrypt password hashing.
+- JWT authentication.
+- HTTP-only cookies.
+- Role-based access control.
+- Protected API endpoints.
+- Property ownership validation.
+- Zod request validation.
+- Helmet security headers.
+- API rate limiting.
+- Controlled CORS configuration.
+- Secure environment variable management.
+- File upload validation.
 
-**Property Management**
-- Create property.
-- Update property.
-- Delete property.
-- Ownership validation.
-- Search and filtering.
-- Image upload validation.
+Production security settings should be verified before deployment.
 
-**Appointments**
-- Booking creation.
-- Appointment cancellation.
-- Status updates.
-- Booking conflict prevention.
+---
 
-**Frontend**
-- Component rendering.
-- Form validation.
-- Search functionality.
-- Dashboard interactions.
-- Loading and error states.
+## Testing
 
-### Running Tests
+The project uses Vitest, React Testing Library and Supertest.
 
-Run the scripts configured in the respective `package.json` files.
+Recommended test coverage includes:
 
-Typical commands, if configured:
+| Area | Test Cases |
+|---|---|
+| Authentication | Registration, login and protected routes |
+| Authorization | Role permissions and ownership checks |
+| Properties | CRUD, search and filtering |
+| Appointments | Booking and conflict prevention |
+| Favorites | Add and remove properties |
+| Validation | Invalid request handling |
+| Frontend | Component rendering and form behavior |
+| Integration | API and database interactions |
+
+Run the scripts configured in the respective package files:
 
 ```bash
 npm run test
@@ -731,134 +572,70 @@ npm run typecheck
 npm run build
 ```
 
-Refer to the individual package scripts for the exact supported commands.
+Run these commands from the relevant `client` or `server` directory, provided the corresponding scripts exist.
 
 ---
 
-## 🚀 Deployment
+## Deployment
 
-The planned deployment architecture uses:
+The planned production architecture is:
 
-| Component | Platform |
+| Layer | Platform |
 |---|---|
 | Frontend | Vercel |
 | Backend | Render |
 | Database | MongoDB Atlas |
 | Image Storage | ImageKit |
-| Email | Brevo SMTP |
-| Maps | OpenStreetMap |
+| Email Service | Brevo SMTP |
 
-### Deployment Checklist
+Before deployment:
 
-- [ ] Configure MongoDB Atlas.
-- [ ] Configure production environment variables.
-- [ ] Deploy backend to Render.
-- [ ] Deploy frontend to Vercel.
-- [ ] Configure production CORS origins.
-- [ ] Configure secure production cookies.
-- [ ] Configure ImageKit.
-- [ ] Configure Brevo SMTP.
-- [ ] Verify backend health endpoint.
-- [ ] Verify frontend API communication.
-- [ ] Test authentication in production.
-- [ ] Test property image uploads.
-- [ ] Test appointment booking.
-- [ ] Verify SPA routing.
-- [ ] Test responsive layouts.
+1. Configure production environment variables.
+2. Configure MongoDB Atlas network access.
+3. Deploy the backend.
+4. Configure frontend API URL.
+5. Configure production CORS origins.
+6. Enable secure production cookies.
+7. Deploy the frontend.
+8. Verify authentication and API communication.
+9. Test image uploads and email delivery.
+10. Verify the complete application on mobile and desktop.
 
-Live deployment links will be added once deployment and production testing are complete.
+**Live Application:** Coming Soon
 
 ---
 
-## 🔒 Security
+## Roadmap
 
-Security is an important part of Nivaas.
+- [x] Full-stack client-server architecture
+- [x] User authentication and authorization
+- [x] Property listing management
+- [x] Advanced property search
+- [x] Cloud image uploads
+- [x] Property viewing appointments
+- [x] Role-based dashboards
+- [x] Favorites and recently viewed properties
+- [x] Property comparison
+- [x] Interactive maps
+- [ ] Property price intelligence
+- [ ] Advanced map-based discovery
+- [ ] Home loan EMI calculator
+- [ ] Real-time buyer-seller messaging
+- [ ] Property verification workflow
+- [ ] Saved searches and smart alerts
+- [ ] Centralized notification center
+- [ ] Automated end-to-end testing
+- [ ] CI/CD pipeline
 
-The application incorporates or is designed around:
-
-- Password hashing using bcrypt.
-- JWT-based authentication.
-- HTTP-only authentication cookies.
-- Role-based access control.
-- Protected API routes.
-- Property ownership validation.
-- Request validation using Zod.
-- HTTP security headers using Helmet.
-- Rate limiting.
-- Secure environment variable management.
-- File upload validation.
-- Controlled CORS configuration.
-
-Security measures should be tested before production deployment.
-
----
-
-## 🗺️ Development Roadmap
-
-| Feature | Status |
-|---|---|
-| Authentication and authorization | Existing core |
-| Property listing management | Existing core |
-| Advanced search and filtering | Existing core |
-| Cloud image uploads | Existing core |
-| Appointment booking | Existing core |
-| Buyer, seller, agent and admin dashboards | Existing core |
-| Favorites and recently viewed | Existing core |
-| Property comparison | Existing core |
-| Interactive maps | Existing core |
-| AI Property Hub | Optional / verify integration |
-| Property price intelligence | Planned enhancement |
-| Advanced map discovery | Planned enhancement |
-| Home loan EMI calculator | Planned enhancement |
-| Real-time messaging | Planned enhancement |
-| Property verification workflow | Planned enhancement |
-| Saved searches and smart alerts | Planned enhancement |
-| Centralized notification center | Planned enhancement |
-| Automated end-to-end testing | Planned enhancement |
-| CI/CD pipeline | Planned enhancement |
+*The checked items represent the existing core feature set described by the project. Verify their implementation before publishing this checklist.*
 
 ---
 
-## 🤝 Contributing
-
-Contributions, suggestions and improvements are welcome.
-
-To contribute:
-
-1. Fork the repository.
-2. Create a new feature branch.
-
-```bash
-git checkout -b feature/your-feature-name
-```
-
-3. Implement your changes.
-4. Test your implementation.
-5. Commit your changes.
-
-```bash
-git add .
-git commit -m "feat: describe your changes"
-```
-
-6. Push your branch.
-
-```bash
-git push origin feature/your-feature-name
-```
-
-7. Open a Pull Request.
-
-Please keep contributions modular, tested and consistent with the existing project architecture.
-
----
-
-## 👨‍💻 Author
+## Author
 
 **Siddh Nirav Dharod**
 
-Third Year Computer Engineering Student
-
+Computer Engineering Student  
 Shah & Anchor Kutchhi Engineering College
 
 - GitHub: [@siddharod](https://github.com/siddharod)
@@ -866,16 +643,16 @@ Shah & Anchor Kutchhi Engineering College
 
 ---
 
-## 📄 License
+## License
 
-Choose and add the appropriate open-source license before publishing a license claim. See the repository's `LICENSE` file once it has been created.
+License information will be provided in the repository's `LICENSE` file once the project license has been selected.
 
 ---
 
 <p align="center">
-  <strong>Nivaas — Making Property Discovery Smarter.</strong>
-  <br/>
+  <strong>Nivaas — Discover Better. Choose Smarter. Live Better.</strong>
+</p>
+
+<p align="center">
   Built with React, TypeScript, Node.js and MongoDB.
-  <br/><br/>
-  ⭐ If you find this project interesting, consider starring the repository.
 </p>
