@@ -40,7 +40,6 @@ The platform also incorporates RERA-aware property information, interactive map 
 - Featured property home feed.
 - Detailed property information pages.
 - Image galleries for property listings.
-- Paginated property results.
 
 ### 2. Property Listing Management
 - Create new property listings.
@@ -50,7 +49,6 @@ The platform also incorporates RERA-aware property information, interactive map 
 - RERA-related property information.
 - Ownership-based listing authorization.
 - Manage personal property listings.
-- Property status management.
 
 ### 3. Authentication & Security
 - User registration and login.
@@ -59,9 +57,8 @@ The platform also incorporates RERA-aware property information, interactive map 
 - Secure password hashing using bcrypt.
 - Forgot-password and reset-password functionality.
 - Protected routes and role-based access control.
-- Input validation using Zod.
+- Input validation and request sanitization.
 - API rate limiting and security headers.
-- Secure session and cookie configuration.
 
 ### 4. Site-Visit Booking
 - Schedule property viewing appointments.
@@ -70,7 +67,6 @@ The platform also incorporates RERA-aware property information, interactive map 
 - Manage upcoming and previous appointments.
 - Update appointment statuses.
 - Email-based appointment notifications.
-- Buyer and seller appointment management.
 
 ### 5. User Dashboards
 - Personalized buyer dashboard.
@@ -81,14 +77,12 @@ The platform also incorporates RERA-aware property information, interactive map 
 - Saved properties and favorites.
 - Appointment management.
 - Profile and password management.
-- Role-specific platform access.
 
 ### 6. Property Comparison & Favorites
 - Save properties to favorites.
 - Add and remove favorite listings.
 - Compare up to three properties side by side.
 - Review important property specifications.
-- Compare property prices and amenities.
 - Access recently viewed listings.
 
 ### 7. Interactive Maps
@@ -96,75 +90,16 @@ The platform also incorporates RERA-aware property information, interactive map 
 - Interactive map integration using Leaflet.
 - OpenStreetMap-based mapping.
 - Location-oriented property discovery.
-- Property location visualization.
 
 ### 8. AI Property Hub (Optional)
 - Natural-language property search.
 - AI-assisted property discovery.
 - Intelligent property matching.
 - Property search using user preferences.
-- Budget-based property recommendations.
 - Optional external property discovery using Firecrawl.
-- Gemini API integration.
 - Feature-flag-controlled AI functionality.
 
 The core marketplace is designed to work independently of the optional AI module.
-
-### 9. Property Price Intelligence
-- Average property price by locality.
-- Average price per square foot.
-- Locality-wise property price comparison.
-- Property price trend visualizations.
-- Residential and commercial property analysis.
-- Budget-based property insights.
-- Interactive charts using Recharts.
-
-### 10. Advanced Map-Based Discovery
-- Interactive property map with price markers.
-- Map and property listing split view.
-- Search within visible map boundaries.
-- Nearby schools and hospitals.
-- Nearby railway and metro stations.
-- Location-based property filtering.
-
-### 11. Home Loan EMI Calculator
-- Property price and down payment inputs.
-- Loan amount calculation.
-- Adjustable interest rate and loan tenure.
-- Monthly EMI calculation.
-- Total interest and repayment breakdown.
-- Principal versus interest visualization.
-
-### 12. Real-Time Buyer–Seller Messaging
-- One-to-one buyer and seller conversations.
-- Property-specific messaging.
-- Real-time communication using Socket.io.
-- Persistent message history.
-- Read and unread message indicators.
-- Conversation management.
-- Authenticated socket connections.
-
-### 13. Property Verification System
-- Property verification requests.
-- Supporting document uploads.
-- Administrator review and approval.
-- Verification status tracking.
-- Rejection reasons.
-- Verified property badges.
-- Verification history.
-
-Nivaas verification represents internal platform verification and does not imply government or RERA certification.
-
-### 14. Saved Searches & Notifications
-- Save property searches and filters.
-- Manage saved searches.
-- Alerts for newly listed matching properties.
-- Email notifications.
-- Appointment notifications.
-- New message notifications.
-- Property verification updates.
-- Centralized notification history.
-- Read and unread notification management.
 
 ---
 
@@ -185,7 +120,6 @@ Nivaas verification represents internal platform verification and does not imply
 | Email Services | Nodemailer, SMTP, Brevo |
 | Maps | Leaflet, OpenStreetMap |
 | Charts | Recharts |
-| Real-Time Communication | Socket.io (planned integration) |
 | Security | Helmet, CORS, express-rate-limit |
 | AI Integration | Gemini API, Firecrawl |
 | Frontend Testing | Vitest, React Testing Library |
@@ -199,34 +133,34 @@ Nivaas verification represents internal platform verification and does not imply
 Nivaas follows a decoupled client-server architecture.
 
 ```text
-                     NIVAAS
-                       |
-           +-----------+-----------+
-           |                       |
-        CLIENT                  SERVER
-    React + TypeScript      Node + Express
-           |                       |
-           |                   REST APIs
-           |                       |
-           |              +--------+--------+
-           |              |        |        |
-           |         Controllers Middleware Services
-           |                       |
-           +-----------------------+
-                       |
-                  MONGODB ATLAS
-                       |
-             +---------+----------+
-             |         |          |
-           Users   Properties  Appointments
-                       |
-                EXTERNAL SERVICES
-                       |
-          +------------+------------+
-          |            |            |
-        ImageKit      Brevo      AI Services
-          |            |            |
-     Property Images Email Delivery Gemini / Firecrawl
+                    NIVAAS
+                      |
+          +-----------+-----------+
+          |                       |
+       CLIENT                  SERVER
+   React + TypeScript      Node + Express
+          |                       |
+          |                  REST APIs
+          |                       |
+          |              +--------+--------+
+          |              |        |        |
+          |          Controllers Middleware Services
+          |                       |
+          +-----------------------+
+                                  |
+                            MONGODB ATLAS
+                                  |
+                    +-------------+-------------+
+                    |             |             |
+                  Users       Properties    Appointments
+                                  |
+                         EXTERNAL SERVICES
+                                  |
+                +-----------------+----------------+
+                |                 |                |
+              ImageKit          Brevo          AI Services
+                |                 |                |
+          Property Images   Email Delivery    Gemini / Firecrawl
 ```
 
 ### Project Structure
@@ -236,6 +170,9 @@ NIVAAS/
 │
 ├── client/
 │   ├── public/
+│   │   ├── robots.txt
+│   │   └── sitemap.xml
+│   │
 │   ├── src/
 │   │   ├── api/
 │   │   ├── components/
@@ -288,25 +225,6 @@ NIVAAS/
 
 ---
 
-## Database Models
-
-| Model | Responsibility |
-|---|---|
-| User | User accounts, profiles and roles |
-| Property | Property listings and specifications |
-| Appointment | Property viewing appointments |
-| Favorite | User-saved properties |
-| RecentlyViewed | Recently viewed property history |
-| Report | User-submitted reports |
-| PublicInquiry | Public enquiries |
-| Message | Persistent messaging (planned) |
-| Conversation | Buyer-seller conversations (planned) |
-| Notification | User notifications (planned) |
-| SavedSearch | Saved property filters (planned) |
-| Verification | Property verification records (planned) |
-
----
-
 ## Getting Started
 
 ### Prerequisites
@@ -328,7 +246,7 @@ Optional integrations:
 ### 1. Clone the Repository
 
 ```bash
-git clone https://github.com/siddharod/Nivaas-Real-Estate.git
+git clone https://github.com/YOUR_USERNAME/Nivaas-Real-Estate.git
 
 cd Nivaas-Real-Estate
 ```
@@ -395,7 +313,7 @@ SMTP_PORT=587
 SMTP_SECURE=false
 SMTP_USER=your_smtp_login
 SMTP_PASS=your_smtp_key
-EMAIL_FROM=your_verified_sender_email
+EMAIL_FROM=Nivaas <your_verified_email@example.com>
 
 # IMAGEKIT
 IMAGEKIT_PUBLIC_KEY=your_public_key
@@ -408,7 +326,7 @@ GEMINI_API_KEY=
 FIRECRAWL_API_KEY=
 ```
 
-Use the actual variable names defined in the backend `.env.example` file if they differ.
+Use the actual variable names and defaults from the supplied `.env.example` files if they differ.
 
 ### 5. Frontend Configuration
 
@@ -416,19 +334,23 @@ Configure `client/.env`:
 
 ```env
 VITE_API_URL=http://localhost:5000/api
+
 VITE_APP_NAME=Nivaas
+
 VITE_ENABLE_AI_HUB=false
 ```
 
+**Important:** Never expose backend credentials or private API keys through frontend environment variables.
+
 ### 6. Seed Demo Data
 
-Run the database seed script if the configured seed command exists:
+Run the database seed script:
 
 ```bash
 npm --prefix server run seed
 ```
 
-This populates the database with sample users and property data.
+This populates the database with sample users, properties, appointments and reports.
 
 ### 7. Start the Application
 
@@ -445,8 +367,6 @@ npm run dev:server
 ```bash
 npm run dev:client
 ```
-
-Use the actual scripts defined in the root `package.json` if these commands differ.
 
 ### 8. Access the Application
 
@@ -471,7 +391,7 @@ The following accounts are created through the database seed script.
 | Seller | seller@nivaas.in |
 | Buyer | buyer@nivaas.in |
 
-These credentials are intended for local development and demonstration purposes only. Do not use these accounts or passwords in production.
+These credentials are intended for local development and demonstration purposes only. Do not use these accounts or passwords in a production environment.
 
 ---
 
@@ -551,15 +471,13 @@ All backend endpoints are available under the `/api` prefix.
 | POST | `/api/public/newsletter` | Newsletter subscription |
 | POST | `/api/public/contact` | Contact form |
 
-Refer to the actual route definitions before treating these endpoint examples as a complete API contract.
-
 ---
 
 ## Testing & Verification
 
-Nivaas uses Vitest, React Testing Library and Supertest.
+Nivaas includes automated testing using Vitest, React Testing Library and Supertest.
 
-Run the configured commands from the project root:
+Run the following commands from the project root:
 
 ```bash
 # TypeScript validation
@@ -577,7 +495,7 @@ npm run build
 
 ### Local Development Verification
 
-The following checks were previously performed during local development:
+The following checks were performed during local development:
 
 | Component | Result |
 |---|---|
@@ -632,7 +550,7 @@ npm run start
 /api/health
 ```
 
-6. Add the required production environment variables.
+6. Add all required production environment variables.
 7. Configure `CLIENT_URL` and `CORS_ORIGINS` with the deployed frontend domain.
 
 ### Frontend Deployment — Vercel
@@ -666,18 +584,16 @@ The Vercel configuration includes SPA rewrite handling for React Router navigati
 
 ## Future Enhancements
 
+Potential improvements for future releases:
+
 - Real-time buyer-agent messaging.
 - Advanced property recommendation engine.
 - Verified seller and agent profiles.
 - Property price trend analytics.
 - Locality insights and neighborhood scores.
 - Saved search notifications.
-- Advanced map-based property discovery.
-- Home loan EMI calculator.
-- Property verification workflow.
-- Centralized notification system.
-- Automated end-to-end testing.
-- CI/CD integration.
+- Advanced appointment scheduling.
+- Enhanced AI-based property discovery.
 
 ---
 
